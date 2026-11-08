@@ -318,7 +318,8 @@ function fmt(ms, opts, tz = HOME.tz) {
   if (!SHOW_FMT.has(key)) SHOW_FMT.set(key, new Intl.DateTimeFormat(undefined, { timeZone: tz, ...(opts.hour ? { hour12: true } : {}), ...opts }));
   return SHOW_FMT.get(key).format(new Date(ms));
 }
-const fmtTime = (ms, tz) => fmt(ms, { hour: 'numeric', minute: '2-digit' }, tz);
+// "6 pm", "6:30 pm": no ":00".
+const fmtTime = (ms, tz) => fmt(ms, { hour: 'numeric', minute: '2-digit' }, tz).replace(/:00(?!\d)/, '');
 const fmtDate = (ms, tz) => fmt(ms, { day: 'numeric', month: 'short' }, tz);
 function fmtRange(ev, tz = HOME.tz) {
   const [s, e] = evRange(ev);
@@ -352,13 +353,18 @@ const newDebuts = (ev) => new Set((ev.pokemon || []).filter((p) => p.debut === '
 function autoTier(ev) {
   const title = (ev.title || '').toLowerCase();
   const span = spanDays(ev);
-  if (SUPER_TYPES.test(ev.type) || /go fest|go tour|wild area/.test(title)) return 'super';
+  // Research named after a big event isn't that event.
+  const tieIn = /research$/.test(ev.type);
+  if (SUPER_TYPES.test(ev.type) || (!tieIn && /go fest|go tour|wild area/.test(title))) return 'super';
   if (MAJOR_TYPES.test(ev.type) || /raid day|max battle day|hatch day|research day/.test(title)) return 'major';
   if (ev.type === 'event' && span > 1.5 && span <= SEASON_DAYS && newDebuts(ev) >= 2) return 'major';
   if (ev.type === 'raid-battles' || (span > 1.5 && (ev.pokemon || []).some((p) => RAID_ACTS.has(p.act)) && ev.type !== 'event')) return 'weekly';
   return 'minor';
 }
 const tierOf = (ev) => ev.tier || autoTier(ev);
+// A non-routine major event with legendary / mythical / Ultra Beast bosses gets the bright name on the cell, first.
+const ROUTINE_TYPES = /^(raid-hour|max-mondays|pokémon-spotlight-hour|raid-battles)$/;
+const isHeadline = (ev) => !ROUTINE_TYPES.test(ev.type) && (ev.pokemon || []).some((p) => RAID_ACTS.has(p.act) && classOf(p));
 
 // ---------- backends ----------
 // Owner mode (served by server.js, or opened from disk): everything goes through the server's API.
@@ -874,7 +880,7 @@ function regionWindows(ev, region) {
   });
   return { rows, s: Math.min(...rows.map((r) => r.s)), e: Math.max(...rows.map((r) => r.e)) };
 }
-const fmtDayTime = (ms) => fmt(ms, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+const fmtDayTime = (ms) => fmt(ms, { weekday: 'short', hour: 'numeric', minute: '2-digit' }).replace(/:00(?!\d)/, '');
 const TIP = new WeakMap(); // icon element -> {p, ev}
 // `day` (calendar cells): the hour mark shows only on the hour's own day.
 function monIcon(p, ev, size = '', day = '') {
@@ -1010,10 +1016,13 @@ function render() {
 }
 
 const MAX_LANES = 4;
+const openWeeks = new Set(); // Mondays of weeks showing all their bars
+const MORE_TIP = new WeakMap(); // "+N more" bar -> its hidden events
 // Max Monday's Dynamax Pokémon stays in Max Battles for the rest of the week: a Mon–Sun bar per Max Monday.
 let weekBars = []; // set by render()
-// Lane order: a legendary Max Monday week bar on top, other bars by start, other Max Monday week bars at the bottom.
-const barRank = (ev) => (!ev.of ? 1 : ev.pokemon.some((p) => classOf(p)) ? 0 : 2);
+// Lane order: a legendary Max Monday week bar on top, other bars by start, then research bars, other Max Monday week bars at the bottom.
+const isResearch = (ev) => /research$/.test(ev.type);
+const barRank = (ev) => (!ev.of ? (isResearch(ev) ? 1.5 : 1) : ev.pokemon.some((p) => classOf(p)) ? 0 : 2);
 function maxWeekBars() {
   return visibleEvents().filter((ev) => ev.type === 'max-mondays' && (ev.pokemon || []).length).map((ev) => {
     const day = homeDay(evRange(ev)[0]);
@@ -1023,31 +1032,58 @@ function maxWeekBars() {
 }
 function renderWeek(monday, month, todayKey) {
   const days = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
-  // Bars: weekly rotations, and multi-day in-game events (type "event") up to SEASON_DAYS long.
-  const lanes = [];
-  const bars = [];
+  // Bars: weekly rotations, and multi-day in-game events (type "event") and research up to SEASON_DAYS long.
+  let lanes = [];
+  let bars = [];
+  let hidden = [];
+  let full = false;
+  const open = openWeeks.has(monday);
   if (prefs.bars) {
     const evs = [...visibleEvents().filter((ev) => {
       const t = tierOf(ev);
       const span = spanDays(ev);
-      return t === 'weekly' || ((t === 'minor' || t === 'major') && ev.type === 'event' && !isOverseas(ev) && span > 1.5 && span <= SEASON_DAYS);
+      return t === 'weekly' || ((t === 'minor' || t === 'major') && (ev.type === 'event' || isResearch(ev)) && !isOverseas(ev) && span > 1.5 && span <= SEASON_DAYS);
     }), ...weekBars].filter((ev) => days.some((d) => onDay(ev, d)))
       .sort((a, b) => barRank(a) - barRank(b) || evRange(a)[0] - evRange(b)[0]);
-    // Max Monday week bars always get a lane: other bars leave one free for each week bar still to come.
-    let weekLeft = evs.filter((ev) => ev.of).length;
-    for (const ev of evs) {
-      if (ev.of) weekLeft--;
-      const a = days.findIndex((d) => onDay(ev, d));
-      let b = a;
-      while (b + 1 < 7 && onDay(ev, days[b + 1])) b++;
-      let lane = lanes.findIndex((end) => end < a);
-      if (lane < 0) { if (lanes.length >= MAX_LANES - weekLeft) continue; lane = lanes.length; lanes.push(-1); }
-      lanes[lane] = b;
-      bars.push({ ev, a, b, lane });
-    }
+    const pack = (cap) => {
+      lanes = []; bars = []; hidden = [];
+      // Max Monday week bars always get a lane: other bars leave one free for each week bar still to come.
+      let weekLeft = evs.filter((ev) => ev.of).length;
+      for (const ev of evs) {
+        if (ev.of) weekLeft--;
+        const a = days.findIndex((d) => onDay(ev, d));
+        let b = a;
+        while (b + 1 < 7 && onDay(ev, days[b + 1])) b++;
+        let lane = lanes.findIndex((end) => end < a);
+        if (lane < 0) {
+          if (lanes.length >= cap - weekLeft) { hidden.push({ ev, a, b }); continue; }
+          lane = lanes.length; lanes.push(-1);
+        }
+        lanes[lane] = b;
+        bars.push({ ev, a, b, lane });
+      }
+    };
+    pack(MAX_LANES);
+    // Too many: the last lane becomes "+N more", which opens the week; an open week shows all and "▴ fewer".
+    full = hidden.length > 0;
+    if (full) pack(open ? Infinity : MAX_LANES - 1);
   }
-  const week = el('div', { class: 'week', style: `--lanes:${lanes.length}` });
+  const extra = full ? 1 : 0;
+  const week = el('div', { class: 'week', style: `--lanes:${lanes.length + extra}` });
   days.forEach((d, i) => week.append(renderCell(d, i, month, todayKey)));
+  if (extra) {
+    const toggle = () => { if (open) openWeeks.delete(monday); else openWeeks.add(monday); render(); };
+    const a = open ? 0 : Math.min(...hidden.map((h) => h.a));
+    const b = open ? 6 : Math.max(...hidden.map((h) => h.b));
+    const text = open ? '▴ fewer' : `+${hidden.length} more`;
+    const btn = el('button', {
+      class: 'barmore', style: `grid-column:${a + 1} / ${b + 2};grid-row:${lanes.length + 2}`,
+      'aria-label': open ? 'Show fewer bars this week' : `${hidden.length} more: ${hidden.map((h) => h.ev.title).join(', ')}`,
+      'aria-expanded': String(open), onclick: toggle, 'data-evs': hidden.map((h) => h.ev.id).join(' '),
+    }, el('span', { text }));
+    if (!open) MORE_TIP.set(btn, hidden.map((h) => h.ev));
+    week.append(btn);
+  }
   for (const { ev, a, b, lane } of bars) {
     const act = (ev.pokemon || []).find((p) => RAID_ACTS.has(p.act))?.act || TYPE_ACT[ev.type] || 'event';
     const color = tierOf(ev) === 'weekly' || ev.of ? (ACTIVITIES[act] || ACTIVITIES.event).color : 'var(--muted)';
@@ -1063,6 +1099,8 @@ function renderWeek(monday, month, todayKey) {
   return week;
 }
 
+// A single-day event's start, for its name on the cell; null for multi-day events.
+const startOf = (ev) => { const [s, e] = evRange(ev); return homeDay(s) === homeDay(e - 1) ? s : null; };
 function renderCell(key, col, month, todayKey) {
   const info = dayInfo(key);
   const max = 6;
@@ -1071,10 +1109,12 @@ function renderCell(key, col, month, todayKey) {
   const localMajors = majors.length > 0;
   const cls = ['cell', col >= 5 && 'weekend', key.slice(0, 7) !== month && 'other', key === todayKey && 'today', key === selected && 'selected',
     info.rest ? 'rest' : info.super.length ? 'super' : info.overseas.length && !localMajors ? 'overseas' : info.mundane && 'mundane'];
-  // That day's hour, else the start on the first day; later days of a long event have no time.
-  const lines = [...majors.map((ev) => [ev, info.hourEvs.get(ev) ?? (homeDay(evRange(ev)[0]) === key ? evRange(ev)[0] : null)]),
-    ...[...info.hourEvs].filter(([ev]) => !majors.includes(ev))];
-  const majorNames = lines.map(([ev, at], i) => [i ? ' · ' : '', evTip(el('span', { text: `${at === null ? '' : `${fmtTime(at)} `}${ev.title}` }), ev)]);
+  // Single-day events show their start time; multi-day ones none (an hour inside them has its clock mark).
+  const lines = [...majors, ...[...info.hourEvs.keys()].filter((ev) => !majors.includes(ev))].map((ev) => [ev, startOf(ev)]);
+  const lineText = ([ev, at]) => `${at === null ? '' : `${fmtTime(at)} `}${ev.title}`;
+  const heads = lines.filter(([ev]) => majors.includes(ev) && isHeadline(ev));
+  const headNames = heads.map((l) => evTip(el('span', { class: 'supername headline', text: lineText(l) }), l[0]));
+  const majorNames = lines.filter((l) => !heads.includes(l)).map((l, i) => [i ? ' · ' : '', evTip(el('span', { text: lineText(l) }), l[0])]);
   const overseasNames = info.overseas.map((ev) => evTip(el('span', { class: `overseasname${localMajors ? ' behind' : ''}`, text: `✈ ${ev.title}` }), ev));
   const remote = dayRemote(key);
   const remoteMark = remote ? evTip(el('span', { class: `remotechip${remote.limit ? '' : ' nolimit'}`, 'aria-label': remoteText(remote),
@@ -1095,7 +1135,8 @@ function renderCell(key, col, month, todayKey) {
   },
   el('span', { class: 'date' }, el('span', { class: 'daynum' }, el('span', { text: +key.slice(8) }), meetMark, remoteMark),
     info.rest ? el('span', { class: 'badge', text: 'Rest' }) : null),
-  info.super.map((ev) => evTip(el('span', { class: 'supername', text: ev.title }), ev)),
+  headNames,
+  info.super.map((ev) => evTip(el('span', { class: 'supername', text: lineText([ev, startOf(ev)]) }), ev)),
   localMajors ? null : overseasNames,
   el('span', { class: 'mons' }, info.main.slice(0, max).map(({ p, ev }) => cellMon(p, ev)),
     info.main.length > max ? el('span', { class: 'more', text: `+${info.main.length - max}` }) : null),
@@ -1215,6 +1256,13 @@ function remoteNote(p, ev) {
 const BAR_TIP = new WeakMap(); // bar element -> event (a Max Monday week bar carries the real event in `of`)
 const barWhen = (ev) => (ev.of ? `${fmtDate(evRange(ev)[0])} – ${fmtDate(evRange(ev)[1] - 1)} (Mon–Sun)` : whenText(ev));
 const TIER_LABEL = { super: 'super major', major: 'major', weekly: 'weekly', minor: 'minor' };
+// The bars a full week hides, one line each.
+function moreTipContent(evs) {
+  return el('div', { class: 'tip-text' }, el('div', { class: 'tip-name' }, el('b', { text: `${evs.length} more this week` })),
+    evs.map((ev) => el('div', { class: 'tip-moreitem' },
+      el('div', { class: 'tip-morename' }, pin(TYPE_ACT[(ev.of || ev).type] || (isResearch(ev) ? 'research' : 'event')), el('span', { text: ev.title })),
+      el('div', { class: 'muted', text: barWhen(ev) }))));
+}
 function barTipContent(ev) {
   const real = ev.of || ev;
   // A Max Monday week bar shows its Max Monday icon's tooltip, plus the week it stays in Max Battles.
@@ -1289,10 +1337,12 @@ function showTip(target, x, y) {
   const barEv = !info && BAR_TIP.get(target);
   const nameEv = !info && !barEv && EV_TIP.get(target);
   const meets = !info && !barEv && !nameEv && MEET_TIP.get(target);
-  if (!info && !barEv && !nameEv && !meets) return;
+  const more = !info && !barEv && !nameEv && !meets && MORE_TIP.get(target);
+  if (!info && !barEv && !nameEv && !meets && !more) return;
   const tip = $('tip');
   tip.classList.toggle('tip-card', !!nameEv);
-  tip.replaceChildren(info ? tipContent(info) : barEv ? barTipContent(barEv) : nameEv ? evCard(nameEv, true) : meetTipContent(meets));
+  tip.replaceChildren(info ? tipContent(info) : barEv ? barTipContent(barEv) : nameEv ? evCard(nameEv, true)
+    : meets ? meetTipContent(meets) : moreTipContent(more));
   tip.hidden = false;
   const r = tip.getBoundingClientRect();
   const left = Math.min(x + 14, window.innerWidth - r.width - 8);
@@ -1301,11 +1351,19 @@ function showTip(target, x, y) {
   tip.style.top = `${Math.max(8, top)}px`;
 }
 document.addEventListener('mouseover', (e) => {
-  const m = e.target.closest?.('.mon, .bar, .evtip, .meet, .tl-row');
+  const m = e.target.closest?.('.mon, .bar, .barmore, .evtip, .meet, .tl-row');
   if (m) showTip(m, e.clientX, e.clientY); else $('tip').hidden = true;
-  // Hovering a bar lights all of that event's bars.
-  const id = e.target.closest?.('.bar')?.dataset.ev;
+  // Hovering a bar lights all of that event's bars; a "+N more" hiding it shows its name.
+  const hov = e.target.closest?.('.bar');
+  const id = hov?.dataset.ev;
   for (const b of document.querySelectorAll('.bar')) b.classList.toggle('lit', !!id && b.dataset.ev === id);
+  for (const b of document.querySelectorAll('.barmore[data-evs]')) {
+    const has = !!id && b.dataset.evs.split(' ').includes(id);
+    if (has === b.classList.contains('lit')) continue;
+    b.classList.toggle('lit', has);
+    b.style.setProperty('--bar', has ? hov.style.getPropertyValue('--bar') : '');
+    b.firstChild.textContent = has ? `${hov.textContent} …` : `+${b.dataset.evs.split(' ').length} more`;
+  }
 });
 document.addEventListener('scroll', () => { $('tip').hidden = true; }, true);
 
@@ -1864,8 +1922,7 @@ async function saveEditor(e) {
     $('editor').close();
     render();
   } catch (err) {
-    $('editorError').hidden = false;
-    $('editorError').textContent = `Not saved: ${err.message}`;
+    editorFail(`Not saved: ${err.message}`);
   }
 }
 
@@ -1886,9 +1943,14 @@ async function revertEditor() {
     $('editor').close();
     render();
   } catch (err) {
-    $('editorError').hidden = false;
-    $('editorError').textContent = err.message;
+    editorFail(err.message);
   }
+}
+// The error sits under the editor's top row: scroll up to it.
+function editorFail(text) {
+  $('editorError').hidden = false;
+  $('editorError').textContent = text;
+  $('editor').scrollTop = 0;
 }
 
 function newEventOn(day) {

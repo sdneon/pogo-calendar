@@ -183,6 +183,19 @@ main { margin-top: 12px; overflow-x: auto; }
 .bar.starts { border-left-color: var(--bar); border-top-left-radius: 7px; border-bottom-left-radius: 7px; }
 .bar.ends { border-top-right-radius: 7px; border-bottom-right-radius: 7px; }
 .bar span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* "+N more" / "▴ fewer": a full week's last lane */
+.barmore {
+  position: relative; z-index: 1; min-width: 0; margin: 1px 3px; padding: 0 6px; cursor: pointer; border-radius: 7px;
+  background: transparent; border: 1px dashed var(--muted); color: var(--muted);
+  font: 700 .62rem/11px var(--font-body); text-align: center;
+}
+.barmore:hover, .barmore:focus-visible { color: var(--ink); border-color: var(--ink); }
+.barmore.lit { z-index: 2; color: var(--ink); border: 1px solid var(--bar); background: color-mix(in srgb, var(--bar) 60%, var(--surface)); box-shadow: 0 0 6px var(--bar); }
+.barmore span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* "+N more" tooltip: each hidden event's name, then its dates below */
+.tip-moreitem + .tip-moreitem { border-top: 1px solid var(--line); padding-top: 4px; }
+.tip-morename { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.tip-moreitem .muted { padding-left: 22px; font-size: .9em; }
 .bar.lit { z-index: 2; background: color-mix(in srgb, var(--bar) 60%, var(--surface)); box-shadow: 0 0 0 1px var(--bar), 0 0 6px var(--bar); font-weight: 700; }
 
 /* ---------- Pokémon icon ---------- */
@@ -445,6 +458,12 @@ main { margin-top: 12px; overflow-x: auto; }
 .editor { border: none; border-radius: 12px; padding: 0; width: min(580px, calc(100% - 32px)); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .editor::backdrop { background: rgba(10, 20, 25, .45); }
 .editor form { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+/* Title row with × stays at the top while the dialog scrolls */
+.dlg-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 3;
+  margin: -18px -18px 0; padding: 12px 18px 8px; background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.dlg-head h2 { margin: 0; }
 .editor .row { display: flex; gap: 10px; flex-wrap: wrap; }
 .editor-actions { display: flex; gap: 8px; margin-top: 6px; }
 .spacer { flex: 1; }
@@ -455,7 +474,7 @@ main { margin-top: 12px; overflow-x: auto; }
   .mon.small { --s: 18px; }
   .mon .pin { width: 13px; height: 13px; font-size: 6.5px; }
   .supername, .overseasname { font-size: .58rem; }
-  .evcount, .bar span { display: none; }
+  .evcount, .bar span, .barmore span { display: none; }
   .week { --lane: 7px; }
   .day { top: auto; height: 80%; width: 100%; border-radius: 14px 14px 0 0; padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
   .tl-open .day { height: auto; }

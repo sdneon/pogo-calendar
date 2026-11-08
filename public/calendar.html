@@ -188,9 +188,15 @@
 
 <dialog id="editor" class="editor">
   <form id="editorForm" method="dialog">
-    <h2 id="editorTitle">Edit event</h2>
+    <div class="dlg-head">
+      <h2 id="editorTitle">Edit event</h2>
+      <span class="spacer"></span>
+      <button type="button" id="evCancel" class="btn">Cancel</button>
+      <button type="submit" id="evSave" class="btn primary">Save</button>
+    </div>
+    <p id="editorError" class="error" hidden></p>
     <p id="editorSource" class="muted"></p>
-    <label class="field">Title<input id="evTitle" required maxlength="200"></label>
+    <label class="field">Title<input id="evTitle" required maxlength="200" autofocus></label>
     <div class="row">
       <label class="field">Type<select id="evType"></select></label>
       <label class="field">Shown as<select id="evTier"></select></label>
@@ -212,12 +218,8 @@
     <div id="evHosts"></div>
     <label class="switch"><input type="checkbox" id="evHidden"> Hide this event from the calendar</label>
     <label id="evPublicRow" class="switch"><input type="checkbox" id="evPublic"> Show my changes to this event on the public site (meetups always are)</label>
-    <p id="editorError" class="error" hidden></p>
     <div class="editor-actions">
       <button type="button" id="evRevert" class="btn danger">Delete</button>
-      <span class="spacer"></span>
-      <button type="button" id="evCancel" class="btn">Cancel</button>
-      <button type="submit" id="evSave" class="btn primary">Save</button>
     </div>
   </form>
 </dialog>
