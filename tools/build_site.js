@@ -90,19 +90,27 @@ async function main() {
   // Icons for every featured Pokémon, plus base species sprites (pm<dex>.icon.png): the page's fallback for
   // forms without their own sprite. Also every legendary / mythical / Ultra Beast, the likely targets visitors
   // add themselves.
+  // Multi-form species also get pm<dex>.fNORMAL.icon.png (Kyurem has no plain sprite).
   const SPRITES = 'https://cdn.leekduck.com/assets/img/pokemon_icons/';
+  global.window = {};
+  require(path.join(ROOT, 'public', 'pokedex.js'));
+  const multiForm = new Set(window.POGO_DEX.filter(([, , , forms]) => forms.length > 1).map(([dex]) => dex));
   const urls = new Set();
+  const addBase = (dex) => {
+    urls.add(`${SPRITES}pm${dex}.icon.png`);
+    if (multiForm.has(dex)) urls.add(`${SPRITES}pm${dex}.fNORMAL.icon.png`);
+  };
   for (const ev of events) {
     for (const p of ev.pokemon || []) {
       if (p.icon && CDN.test(p.icon)) urls.add(p.icon);
-      if (p.dex) urls.add(`${SPRITES}pm${p.dex}.icon.png`);
+      if (p.dex) addBase(p.dex);
     }
   }
   // The owner's published icons too: Leek Duck's CDN isn't CORS-open, so the page can't crop them from there.
-  for (const url of publishedIcons(JSON.parse(fs.readFileSync(path.join(SITE, 'public.json'), 'utf8')))) urls.add(url);
-  global.window = {};
-  require(path.join(ROOT, 'public', 'pokedex.js'));
-  for (const [dex, , cls] of window.POGO_DEX) if (cls) urls.add(`${SPRITES}pm${dex}.icon.png`);
+  const pub = JSON.parse(fs.readFileSync(path.join(SITE, 'public.json'), 'utf8'));
+  for (const url of publishedIcons(pub)) urls.add(url);
+  for (const p of Object.values(pub.days || {}).flatMap((d) => d.pokemon || [])) if (p.dex) addBase(p.dex);
+  for (const [dex, , cls] of window.POGO_DEX) if (cls) addBase(dex);
   let fetched = 0;
   for (const url of urls) {
     const file = path.join(ICONS, iconFile(url));

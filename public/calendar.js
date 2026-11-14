@@ -192,7 +192,8 @@ function hundo(p) {
   const e = entryOf(p);
   if (!e || !e.forms.length) return null;
   let form = formOf(p, e);
-  const asBase = CATCH_AS_BASE.has(form[0].toLowerCase());
+  // The bracket name too: White Kyurem shares Black's pokédex entry, so formOf() gives the normal form.
+  const asBase = CATCH_AS_BASE.has(form[0].toLowerCase()) || CATCH_AS_BASE.has((/\(([^)]*)\)/.exec(p.name)?.[1] || '').toLowerCase());
   if (asBase) form = e.forms.find((f) => f[0] === '' || f[0] === 'Normal') || e.forms[0];
   const [, a, d, s] = form;
   const cp = (cpm) => Math.max(10, Math.floor((a + 15) * Math.sqrt(d + 15) * Math.sqrt(s + 15) * cpm * cpm / 10));
@@ -203,7 +204,8 @@ function hundo(p) {
 //   2. the icon the same name has in any scraped event (e.g. a target "Gigantamax Duraludon");
 //   3. the form sprite pm<dex>.f<FORM>.icon.png ("Zamazenta (Crowned Shield)" -> fCROWNED_SHIELD), from Leek Duck,
 //      then from PokeMiners' copy of the game assets (same names, CORS-open);
-//   4. the base species sprite pm<dex>.icon.png, then the older pokemon_icon_<dex>_00.png.
+//   4. the base species sprite pm<dex>.icon.png, then for multi-form species pm<dex>.fNORMAL.icon.png (Kyurem has
+//      no plain sprite), then the older pokemon_icon_<dex>_00.png.
 // Brand-new forms (e.g. Gigantamax Duraludon in 2026) may have no sprite anywhere yet; step 2 then uses the
 // event art Leek Duck published, and step 4 the base species.
 const SPRITES = 'https://cdn.leekduck.com/assets/img/pokemon_icons/';
@@ -232,7 +234,9 @@ function cdnIcons(p) {
     const paren = /\(([^)]*)\)/.exec(p.name)?.[1];
     if (paren && !paren.includes(',')) form.push(paren.replace(/\s+(formes?|forms?|cloak|style|mode|size)$/i, '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '_'));
     if (form.length) list.push(`${SPRITES}pm${dex}.f${form.join('_')}.icon.png`, `${POGO_ASSETS}pm${dex}.f${form.join('_')}.icon.png`);
-    list.push(`${SPRITES}pm${dex}.icon.png`, `${SPRITES}pokemon_icon_${String(dex).padStart(3, '0')}_00.png`);
+    list.push(`${SPRITES}pm${dex}.icon.png`);
+    if ((DEX_BY_NO.get(dex)?.forms.length || 0) > 1) list.push(`${SPRITES}pm${dex}.fNORMAL.icon.png`, `${POGO_ASSETS}pm${dex}.fNORMAL.icon.png`);
+    list.push(`${SPRITES}pokemon_icon_${String(dex).padStart(3, '0')}_00.png`);
   }
   return [...new Set(list)];
 }
@@ -1662,6 +1666,17 @@ function regionSelect(value, onchange) {
 // Pokémon name suggestions, lined up with the input's left edge (a native datalist's position can't be set).
 const foldName = (s) => s.normalize('NFD').replace(/[̀-ͯ]|[()]/g, '').toLowerCase();
 let dexNames = null; // built on first use
+// Pokédex names and forms, plus Leek Duck's names from scraped events (forms the pokédex merged, e.g. White Kyurem).
+function suggestNames() {
+  dexNames ||= [...DEX.values()].flatMap((e) => [e.name, ...(e.forms.length > 1 ? e.forms.filter((f) => f[0]).map((f) => `${e.name} (${f[0]})`) : [])]);
+  const names = [...dexNames];
+  const seen = new Set(names.map(foldName));
+  for (const ev of data?.events || []) for (const q of ev.pokemon || []) {
+    const k = foldName(q.name || '');
+    if (k && !seen.has(k) && lookup(q.name)) { seen.add(k); names.push(q.name); }
+  }
+  return names;
+}
 function suggestBox(input) {
   const box = el('div', { class: 'suggest', role: 'listbox' });
   box.hidden = true;
@@ -1686,8 +1701,8 @@ function suggestBox(input) {
   const pick = (name) => { input.value = name; close(); };
   const open = () => {
     const q = foldName(input.value.trim());
-    dexNames ||= [...DEX.values()].flatMap((e) => [e.name, ...(e.forms.length > 1 ? e.forms.filter((f) => f[0]).map((f) => `${e.name} (${f[0]})`) : [])]);
-    const hits = !q ? [] : [...dexNames.filter((n) => foldName(n).startsWith(q)), ...dexNames.filter((n) => !foldName(n).startsWith(q) && foldName(n).includes(q))].slice(0, 50);
+    const names = suggestNames();
+    const hits = !q ? [] : [...names.filter((n) => foldName(n).startsWith(q)), ...names.filter((n) => !foldName(n).startsWith(q) && foldName(n).includes(q))].slice(0, 50);
     if (!hits.length) { close(); return; }
     at = -1;
     box.replaceChildren(...hits.map((n) => el('div', { class: 'suggest-item', role: 'option', text: n,

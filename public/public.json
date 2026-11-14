@@ -1,5 +1,5 @@
 {
- "publishedAt": 1793758104598,
+ "publishedAt": 1794664439024,
  "events": {
   "2026-10-31-chandelure-super-mega-raid-day-2026": {
    "edited": [],
@@ -231,6 +231,66 @@
      "dex": 381,
      "icon": "",
      "act": "dmax",
+     "shiny": false,
+     "bg": false,
+     "region": "",
+     "mine": true,
+     "star": true,
+     "comment": ""
+    }
+   ]
+  },
+  "2026-11-14": {
+   "rest": false,
+   "note": "",
+   "pokemon": [
+    {
+     "name": "Kyurem (White)",
+     "dex": 646,
+     "icon": "",
+     "act": "raid",
+     "shiny": false,
+     "bg": false,
+     "region": "",
+     "mine": true,
+     "star": true,
+     "comment": ""
+    },
+    {
+     "name": "Zekrom",
+     "dex": 644,
+     "icon": "",
+     "act": "raid",
+     "shiny": false,
+     "bg": false,
+     "region": "",
+     "mine": true,
+     "star": true,
+     "comment": ""
+    }
+   ]
+  },
+  "2026-11-15": {
+   "rest": false,
+   "note": "",
+   "pokemon": [
+    {
+     "name": "Kyurem (Black)",
+     "dex": 646,
+     "icon": "",
+     "act": "raid",
+     "shiny": false,
+     "bg": false,
+     "region": "",
+     "mine": true,
+     "star": true,
+     "comment": ""
+    },
+    {
+     "name": "Reshiram",
+     "dex": 643,
+     "icon": "",
+     "act": "raid",
      "shiny": false,
      "bg": false,
      "region": "",
