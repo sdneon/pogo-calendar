@@ -23,6 +23,7 @@
   <div class="actions">
     <label class="switch"><input type="checkbox" id="bars" checked> Event bars</label>
     <label class="switch" id="campfireRow" title="Singapore trainer meetups from Campfire"><input type="checkbox" id="campfire" checked> Campfire meetups</label>
+    <button id="raidBtn" class="btn" title="Show all current raid bosses">⚔️ Raid Bosses</button>
     <button id="refresh" class="btn" title="Check Leek Duck for event updates, and Campfire for Singapore meetups">Check Leek Duck</button>
     <button id="pubBtn" class="btn" title="See and publish what you have marked for the public site">Public…</button>
     <button id="exportBtn" class="btn" title="Save your rest days, targets and edits as a file to keep or share">Export</button>
@@ -82,6 +83,19 @@
   </div>
 </dialog>
 
+<dialog id="raidDlg" class="editor raids">
+  <div class="help-body">
+    <div class="dlg-head">
+      <h2>Raid bosses</h2>
+      <span class="spacer"></span>
+      <button id="raidClose" class="btn">Close</button>
+    </div>
+    <p class="muted small">Times in Singapore time (SGT). Hundo catch CP: normal / weather boosted. Hover a Pokémon for more.</p>
+    <div id="raidBody"></div>
+    <p class="muted small">From <a href="https://leekduck.com/raid-bosses/" target="_blank" rel="noopener">Leek Duck's raid bosses</a>.</p>
+  </div>
+</dialog>
+
 <dialog id="help" class="editor help">
   <div class="help-body">
     <h2>How to use PoGo Calendar</h2>
@@ -112,6 +126,8 @@
       <li>Day colours: <span class="sw sw-super"></span> super major event · <span class="sw sw-overseas"></span> overseas
         event (✈, remote passes needed for raids; times converted to SGT) · <span class="sw sw-rest"></span> rest day ·
         <span class="sw sw-mundane"></span> nothing major.</li>
+      <li><b>Raid Bosses</b> lists the raid bosses running now and coming up (from Leek Duck, times in SGT), 5-star first,
+        with types, shiny and hundo catch CPs.</li>
       <li>Click a day for everything on it, including smaller events; click any date again to close it. Tap a pin in the legend to hide that activity.</li>
     </ul>
     <h3>Sharing</h3>

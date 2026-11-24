@@ -468,6 +468,20 @@ main { margin-top: 12px; overflow-x: auto; }
 .editor-actions { display: flex; gap: 8px; margin-top: 6px; }
 .spacer { flex: 1; }
 
+/* Raid bosses popup */
+.editor.raids { width: min(760px, calc(100% - 32px)); }
+.raid-set { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+.raid-set.upcoming { opacity: .85; }
+.raid-sethead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.raid-sethead h3 { margin: 0; }
+.raid-next { margin-top: 14px; }
+.raid-tier h4 { margin: 8px 0 4px; font-size: .85rem; color: var(--muted); }
+.raid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 14px; }
+.raid-boss { display: flex; gap: 10px; align-items: flex-start; }
+.raid-boss .mon { --s: 48px; }
+.raid-info { display: flex; flex-direction: column; gap: 3px; font-size: .82rem; min-width: 0; }
+.raid-info .tip-name { flex-wrap: wrap; gap: 0 6px; }
+
 @media (max-width: 640px) {
   .cell { min-height: 80px; padding: 3px 3px calc(var(--lanes) * var(--lane) + 6px); }
   .mon { --s: 28px; }

@@ -2052,6 +2052,114 @@ $('helpExtras').append(
 const LEGEND_MARKS = { sparkle, globe: () => globePin('event location'), meet: meetPin, lock: () => lockPin('emea'), lamp: lampPin,
   hour: () => hourPin({ kind: 'raid', from: '18:00', to: '19:00' }) };
 for (const n of document.querySelectorAll('[data-mark]')) n.append(LEGEND_MARKS[n.dataset.mark]());
+// ---------- raid bosses popup ----------
+// Leek Duck's current raid sets (regular and shadow), straight from its raid pages' data (CORS-open).
+const LD_RAIDS = 'https://leekduck.com/raids/';
+const RAID_TTL = 10 * 60e3;
+let raidCache = null; // {at, sets}
+// "2026-11-24 10:00:00 -0800": with local_time it's wall-clock time everywhere, so SGT wall time here.
+function raidTime(s, local) {
+  const m = /^(\d{4}-\d\d-\d\d)\s+(\d\d:\d\d)(?::\d\d)?\s*([+-]\d\d)(\d\d)?$/.exec(s || '');
+  if (!m) return NaN;
+  return local ? wallToUtc(`${m[1]}T${m[2]}`, HOME.tz) : Date.parse(`${m[1]}T${m[2]}:00${m[3]}:${m[4] || '00'}`);
+}
+// Tier order: 5-star and above first, Megas, then the low tiers.
+function raidTierRank(t) {
+  const n = parseInt(t, 10);
+  if (n) return n >= 5 ? n * 10 : n * 10 - 5;
+  if (/super/i.test(t)) return 40;
+  if (/mega|primal/i.test(t)) return 38;
+  return 45; // elite, ultra beast and other special tiers
+}
+function parseRaidSet(html, shadow) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const txt = (n) => (n?.textContent || '').replace(/\s+/g, ' ').trim();
+  const top = (n) => Number((/(\d+)\s*$/.exec(txt(n)) || [])[1]) || null;
+  return [...doc.querySelectorAll('.tier')].map((t) => {
+    const head = t.querySelector('.header');
+    const tier = head?.dataset.tier || txt(t.querySelector('.tier-label'));
+    const act = shadow ? 'shadow' : /super/i.test(tier) ? 'supermega' : /mega|primal/i.test(tier) ? 'mega' : 'raid';
+    const bosses = [...t.querySelectorAll('.card')].map((c) => {
+      const icon = c.querySelector('.boss-img img')?.getAttribute('src') || '';
+      const p = { name: txt(c.querySelector('.name')), act, shiny: !!c.querySelector('.shiny-icon'), icon };
+      const dex = entryOf(p)?.dex || Number((/\/pm(\d+)\./.exec(icon) || [])[1]) || null;
+      return { p: dex ? { ...p, dex } : p, types: [...c.querySelectorAll('.type-label')].map(txt).filter(Boolean),
+        cp: top(c.querySelector('.cp-range')), cpBoost: top(c.querySelector('.boosted-cp')) };
+    }).filter((b) => b.p.name);
+    return { tier, label: txt(t.querySelector('.tier-label')) || tier, rank: raidTierRank(tier), bosses };
+  }).filter((t) => t.bosses.length).sort((a, b) => b.rank - a.rank);
+}
+// Sets running now, then those still to come; each with its tiers and bosses.
+async function loadRaids() {
+  if (raidCache && Date.now() - raidCache.at < RAID_TTL) return raidCache.sets;
+  const man = await (await fetch(`${LD_RAIDS}manifest.json`, { cache: 'no-cache' })).json();
+  const now = Date.now();
+  const sets = [...(man.regular_raids || []).map((r) => ({ r, shadow: false })), ...(man.shadow_raids || []).map((r) => ({ r, shadow: true }))]
+    .map(({ r, shadow }) => ({ title: r.title, slug: r.slug, shadow, tags: r.tags || [],
+      s: raidTime(r.start_date, r.local_time), e: raidTime(r.end_date, r.local_time) }))
+    .filter((x) => x.slug && !(x.e <= now))
+    .sort((a, b) => (a.s > now) - (b.s > now) || a.shadow - b.shadow || a.s - b.s);
+  await Promise.all(sets.map(async (x) => {
+    try {
+      const res = await fetch(`${LD_RAIDS}${encodeURIComponent(x.slug)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      x.tiers = parseRaidSet(await res.text(), x.shadow);
+    } catch (err) { x.error = err.message || String(err); }
+  }));
+  raidCache = { at: Date.now(), sets };
+  return sets;
+}
+const raidWhen = (x) => `${fmtDate(x.s)} ${fmtTime(x.s)} – ${fmtDate(x.e)} ${fmtTime(x.e)} ${HOME.label}`;
+// One boss: icon (hover for the usual Pokémon tooltip), name, dex, types, shiny, hundo catch CP.
+function raidBossRow(b) {
+  const h = hundo(b.p);
+  const types = b.types.length ? b.types : typesOf(b.p);
+  const cp20 = h?.cp20 ?? b.cp;
+  const cp25 = h ? h.cp25 : b.cpBoost;
+  return el('div', { class: 'raid-boss' }, monIcon(b.p, null),
+    el('div', { class: 'raid-info' },
+      el('div', { class: 'tip-name' }, el('b', { text: b.p.name }), b.p.dex ? el('span', { class: 'muted', text: `#${b.p.dex}` }) : null,
+        b.p.shiny ? el('span', { class: 'tip-shiny', text: '✦ shiny' }) : null),
+      types.length ? el('div', { class: 'tip-types' }, types.map((t) => el('span', { class: `type${LIGHT_TYPES.has(t) ? ' light' : ''}`,
+        style: `--type:${TYPE_COLORS[t] || '#888'}`, text: t }))) : null,
+      cp20 ? el('div', { class: 'tip-cp' }, el('span', { text: h?.caught ? `Hundo catch CP (caught as ${h.caught})` : 'Hundo catch CP' }),
+        el('b', { text: cp25 ? `${cp20} / ${cp25}` : String(cp20) })) : null));
+}
+function raidSetBox(x) {
+  const now = Date.now();
+  const status = x.s > now ? `Starts ${fmtDayTime(x.s)}` : `Ends ${fmtDayTime(x.e)}`;
+  return el('section', { class: `raid-set${x.s > now ? ' upcoming' : ''}` },
+    el('div', { class: 'raid-sethead' }, el('h3', { text: x.title }), x.shadow ? el('span', { class: 'tag', text: 'Shadow' }) : null,
+      x.tags.map((t) => el('span', { class: 'tag', text: t }))),
+    el('div', { class: 'muted small', text: `${raidWhen(x)} · ${status}` }),
+    x.error ? el('p', { class: 'error', text: `Couldn't load this set (${x.error}).` }) : null,
+    (x.tiers || []).map((t) => el('div', { class: 'raid-tier' }, el('h4', { text: t.label }),
+      el('div', { class: 'raid-grid' }, t.bosses.map(raidBossRow)))));
+}
+async function showRaids() {
+  const dlg = $('raidDlg');
+  const body = $('raidBody');
+  dlg.append($('tip')); // the Pokémon tooltip must sit in the dialog's top layer to show over it
+  if (!dlg.open) dlg.showModal();
+  if (!raidCache) body.replaceChildren(el('p', { class: 'muted', text: 'Loading raid bosses from Leek Duck…' }));
+  try {
+    const sets = await loadRaids();
+    const now = Date.now();
+    const cur = sets.filter((x) => x.s <= now);
+    const next = sets.filter((x) => x.s > now);
+    // replaceChildren() neither flattens nor skips nulls.
+    body.replaceChildren(...[
+      cur.length ? null : el('p', { class: 'muted', text: 'No raid set is running right now.' }),
+      cur.map(raidSetBox),
+      next.length ? el('h3', { class: 'raid-next', text: 'Coming up' }) : null,
+      next.map(raidSetBox)].flat().filter(Boolean));
+  } catch (err) {
+    body.replaceChildren(el('p', { class: 'error', text: `Couldn't load raid bosses from Leek Duck (${err.message || err}).` }));
+  }
+}
+$('raidBtn').onclick = showRaids;
+$('raidClose').onclick = () => $('raidDlg').close();
+$('raidDlg').addEventListener('close', () => { $('tip').hidden = true; document.body.append($('tip')); });
 $('helpBtn').onclick = () => $('help').showModal();
 $('helpClose').onclick = () => $('help').close();
 $('welcomeHelp').onclick = () => $('help').showModal();
@@ -2075,7 +2183,7 @@ $('evTz').onchange = updateZoneHint;
 $('editorForm').addEventListener('submit', saveEditor);
 $('evCancel').onclick = () => $('editor').close();
 $('evRevert').onclick = revertEditor;
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('editor').open && selected) $('dayClose').click(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('editor').open && !$('raidDlg').open && selected) $('dayClose').click(); });
 
 const cached = store.get(CACHE_KEY);
 if (cached) { data = cached.data; render(); }
