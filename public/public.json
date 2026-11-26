@@ -1,5 +1,5 @@
 {
- "publishedAt": 1794664439024,
+ "publishedAt": 1795685796465,
  "events": {
   "2026-10-31-chandelure-super-mega-raid-day-2026": {
    "edited": [],
@@ -81,6 +81,31 @@
     "Eternamax Eternatus|dmax"
    ]
   },
+  "2026-11-28-clefable-super-mega-raid-day-2026": {
+   "edited": [
+    "pokemon"
+   ],
+   "pokemon": [
+    {
+     "name": "Clefable",
+     "dex": 36,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_036_00.png",
+     "act": "supermega",
+     "shiny": true,
+     "bg": false,
+     "region": "",
+     "debut": "new"
+    }
+   ],
+   "note": "",
+   "hidden": false,
+   "tier": "",
+   "tz": "",
+   "starred": [
+    "Clefable|supermega"
+   ],
+   "hosts": []
+  },
   "u-0bfb1bf4-f735-4778-975d-d19d7f154f76": {
    "id": "u-0bfb1bf4-f735-4778-975d-d19d7f154f76",
    "source": "user",
@@ -158,6 +183,42 @@
    "tier": "weekly",
    "tz": "",
    "starred": [],
+   "hosts": []
+  },
+  "2026-12-01-raidhour20261202": {
+   "edited": [
+    "pokemon"
+   ],
+   "pokemon": [
+    {
+     "name": "Regidrago",
+     "dex": 895,
+     "icon": "",
+     "act": "raid",
+     "shiny": true,
+     "bg": false,
+     "region": "",
+     "fromTitle": true
+    }
+   ],
+   "note": "",
+   "hidden": false,
+   "tier": "",
+   "tz": "",
+   "starred": [
+    "Regidrago|raid"
+   ],
+   "hosts": []
+  },
+  "2026-12-05-gigantamax-inteleon-max-battle-day-2026": {
+   "edited": [],
+   "note": "",
+   "hidden": false,
+   "tier": "",
+   "tz": "",
+   "starred": [
+    "Gigantamax Inteleon|gmax"
+   ],
    "hosts": []
   }
  },
@@ -289,6 +350,24 @@
     {
      "name": "Reshiram",
      "dex": 643,
+     "icon": "",
+     "act": "raid",
+     "shiny": false,
+     "bg": false,
+     "region": "",
+     "mine": true,
+     "star": true,
+     "comment": ""
+    }
+   ]
+  },
+  "2026-12-01": {
+   "rest": false,
+   "note": "",
+   "pokemon": [
+    {
+     "name": "Pyukumuku",
+     "dex": 771,
      "icon": "",
      "act": "raid",
      "shiny": false,

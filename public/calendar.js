@@ -971,13 +971,23 @@ function dayInfo(day) {
     if (spanDays(ev) > SEASON_DAYS) continue;
     for (const p of eventPokemon(ev)) if (p.star || p.mine) { take(null, main, p, ev); minorTargets++; }
   }
+  // Corner: weekly rotations' bosses, plus legendary / debut raid bosses of short local in-game events.
+  // Order: starred, legendary-class bosses, debuts, other bosses, non-raid; newer events first within each.
+  const cornerFrom = [];
+  for (const ev of by.weekly) for (const p of ev.pokemon || []) if (RAID_ACTS.has(p.act) || p.mine || p.star) cornerFrom.push({ p, ev });
+  for (const ev of [...by.major, ...by.minor]) if (ev.type === 'event' && short(ev) && !isOverseas(ev))
+    for (const p of eventPokemon(ev)) if (RAID_ACTS.has(p.act) && (classOf(p) || p.debut)) cornerFrom.push({ p, ev });
+  const cornerRank = ({ p }) => (p.star ? 0 : !RAID_ACTS.has(p.act) ? 4 : classOf(p) ? 1 : p.debut ? 2 : 3);
+  cornerFrom.sort((a, b) => cornerRank(a) - cornerRank(b) || evRange(b.ev)[0] - evRange(a.ev)[0]);
   const corner = [];
-  for (const ev of by.weekly) for (const p of ev.pokemon || []) if (RAID_ACTS.has(p.act) || p.mine || p.star) take(null, corner, p, ev);
+  for (const { p, ev } of cornerFrom) take(null, corner, p, ev);
+  // Five icons, or up to CORNER_MAX when that many starred / legendary-class bosses need the room.
+  const cornerMax = Math.max(5, Math.min(CORNER_MAX, corner.filter((x) => cornerRank(x) <= 1).length));
 
   const weeklyStar = corner.some(({ p }) => (p.act === 'shadow' && classOf(p)) || p.star);
   const userDay = data.days[day];
   return {
-    evs, by, main, corner, hourEvs,
+    evs, by, main, corner, cornerMax, hourEvs,
     super: by.super.filter((ev) => !isOverseas(ev)),
     overseas: [...by.super, ...by.major].filter(isOverseas),
     rest: !!userDay?.rest,
@@ -1020,13 +1030,15 @@ function render() {
 }
 
 const MAX_LANES = 4;
+const CORNER_MAX = 8; // most small corner icons a day can show
 const openWeeks = new Set(); // Mondays of weeks showing all their bars
 const MORE_TIP = new WeakMap(); // "+N more" bar -> its hidden events
 // Max Monday's Dynamax Pokémon stays in Max Battles for the rest of the week: a Mon–Sun bar per Max Monday.
 let weekBars = []; // set by render()
 // Lane order: a legendary Max Monday week bar on top, other bars by start, then research bars, other Max Monday week bars at the bottom.
 const isResearch = (ev) => /research$/.test(ev.type);
-const barRank = (ev) => (!ev.of ? (isResearch(ev) ? 1.5 : 1) : ev.pokemon.some((p) => classOf(p)) ? 0 : 2);
+// Events with a brand-new debut go on top of everything.
+const barRank = (ev) => (!ev.of ? (newDebuts(ev) ? -1 : isResearch(ev) ? 1.5 : 1) : ev.pokemon.some((p) => classOf(p)) ? 0 : 2);
 function maxWeekBars() {
   return visibleEvents().filter((ev) => ev.type === 'max-mondays' && (ev.pokemon || []).length).map((ev) => {
     const day = homeDay(evRange(ev)[0]);
@@ -1146,7 +1158,7 @@ function renderCell(key, col, month, todayKey) {
     info.main.length > max ? el('span', { class: 'more', text: `+${info.main.length - max}` }) : null),
   majorNames.length ? el('span', { class: 'evcount' }, majorNames.flat()) : null,
   localMajors ? overseasNames : null,
-  info.corner.length ? el('span', { class: 'corner' }, info.corner.slice(0, 5).map(({ p, ev }) => cellMon(p, ev, 'small'))) : null);
+  info.corner.length ? el('span', { class: 'corner' }, info.corner.slice(0, info.cornerMax).map(({ p, ev }) => cellMon(p, ev, 'small'))) : null);
 }
 
 function renderLegend() {
