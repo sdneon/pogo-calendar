@@ -800,11 +800,20 @@ function lampPin() {
   return svg;
 }
 // That day's Remote Raid limit from any event's bonuses, the most generous first (limit 0: no limit).
+// The everyday limit (DAILY_REMOTE) is never shown.
+const DAILY_REMOTE = 10;
 function dayRemote(day) {
-  const all = visibleEvents().flatMap((ev) => (ev.remote || ev.ld?.remote || []).filter((r) => r.from <= day && day <= r.to).map((r) => ({ ...r, ev })));
+  const all = visibleEvents().flatMap((ev) => (ev.remote || ev.ld?.remote || [])
+    .filter((r) => r.from <= day && day <= r.to && r.limit !== DAILY_REMOTE).map((r) => ({ ...r, ev, day })));
   return all.sort((a, b) => (a.limit === 0 ? Infinity : a.limit) < (b.limit === 0 ? Infinity : b.limit) ? 1 : -1)[0] || null;
 }
-const remoteText = (r) => (r.limit ? `Remote Raid limit: ${r.limit}` : 'No Remote Raid limit');
+// "12:00" (SGT wall time) -> "12 pm".
+const clock = (t) => fmtTime(Date.UTC(2000, 0, 1, +t.slice(0, 2), +t.slice(3, 5)), 'UTC');
+function remoteText(r) {
+  const when = [r.fromTime && r.day === r.from && r.fromTime !== '00:00' ? `from ${clock(r.fromTime)}` : '',
+    r.toTime && r.day === r.to && r.toTime < '23:59' ? `until ${clock(r.toTime)}` : ''].filter(Boolean).join(' ');
+  return (r.limit ? `Remote Raid limit: ${r.limit}` : 'No Remote Raid limit') + (when ? ` (${when})` : '');
+}
 // Meetup mark: a map pin, beside the date of a day with a trainer meetup.
 function meetPin() {
   const svg = document.createElementNS(SVGNS, 'svg');
