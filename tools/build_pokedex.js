@@ -47,8 +47,8 @@ async function main() {
     + `// [dex, name, class, [[form, atk, def, sta, types], ...], {MEGA|MEGA_X|MEGA_Y|PRIMAL: types} or 0];\n`
     + `// class L = legendary, M = mythical, U = ultra beast, '' = none.\n`
     + `window.POGO_DEX = ${JSON.stringify(species)};\n`
-    + `// CP multipliers for raid / Max Battle catches (level 20) and weather-boosted catches (level 25).\n`
-    + `window.POGO_CPM = ${JSON.stringify({ 20: cpm[19], 25: cpm[24] })};\n`;
+    + `// CP multipliers: research rewards (level 15), raid / Max Battle catches and hatches (level 20), weather-boosted catches (level 25).\n`
+    + `window.POGO_CPM = ${JSON.stringify({ 15: cpm[14], 20: cpm[19], 25: cpm[24] })};\n`;
   fs.writeFileSync(path.join(ROOT, 'public', 'pokedex.js'), out);
   console.log(`${species.length} species, ${cls.size} with a class`);
 }

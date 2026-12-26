@@ -1,5 +1,5 @@
 {
- "publishedAt": 1795685796465,
+ "publishedAt": 1798270567221,
  "events": {
   "2026-10-31-chandelure-super-mega-raid-day-2026": {
    "edited": [],
@@ -73,6 +73,1119 @@
    "note": "",
    "hidden": false
   },
+  "2027-02-19-pokemon-go-tour-alola-kaohsiung-2027": {
+   "edited": [
+    "pokemon"
+   ],
+   "pokemon": [
+    {
+     "name": "Pikachu wearing Elio's cap",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_elio_cap_temp.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Selene's beanie",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_selene_beanie_temp.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Elio's hat",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_elio_hat_temp.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Selene's hat",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_selene_hat_temp.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Nihilego",
+     "dex": 793,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm793.icon.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Buzzwole",
+     "dex": 794,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm794.icon.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pheromosa",
+     "dex": 795,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm795.icon.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Xurkitree",
+     "dex": 796,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm796.icon.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Celesteela",
+     "dex": 797,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm797.icon.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Kartana",
+     "dex": 798,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm798.icon.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Guzzlord",
+     "dex": 799,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm799.icon.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Stakataka",
+     "dex": 805,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm805.icon.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Blacephalon",
+     "dex": 806,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm806.icon.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Rattata",
+     "dex": 19,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_019_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Grimer",
+     "dex": 88,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_088_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Marowak",
+     "dex": 105,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_105_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Rowlet",
+     "dex": 722,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm722.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Litten",
+     "dex": 725,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm725.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Popplio",
+     "dex": 728,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm728.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikipek",
+     "dex": 731,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm731.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Yungoos",
+     "dex": 734,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm734.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Crabrawler",
+     "dex": 739,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm739.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Stufful",
+     "dex": 759,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm759.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Passimian",
+     "dex": 766,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm766.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Komala",
+     "dex": 775,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm775.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Geodude",
+     "dex": 74,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_074_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Rockruff",
+     "dex": 744,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm744.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Mareanie",
+     "dex": 747,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm747.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Dewpider",
+     "dex": 751,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm751.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Fomantis",
+     "dex": 753,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm753.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Wimpod",
+     "dex": 767,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm767.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Bruxish",
+     "dex": 779,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm779.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Raichu",
+     "dex": 26,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_026_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Sandshrew",
+     "dex": 27,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_027_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Vulpix",
+     "dex": 37,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Meowth",
+     "dex": 52,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_052_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Grubbin",
+     "dex": 736,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm736.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Sandygast",
+     "dex": 769,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm769.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Togedemaru",
+     "dex": 777,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm777.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Mimikyu",
+     "dex": 778,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm778.fDISGUISED.icon.png",
+     "act": "wild",
+     "shiny": false,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Diglett",
+     "dex": 50,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_050_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Exeggutor",
+     "dex": 103,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_103_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Cutiefly",
+     "dex": 742,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm742.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Mudbray",
+     "dex": 749,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm749.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Morelull",
+     "dex": 755,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm755.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Bounsweet",
+     "dex": 761,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm761.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Oranguru",
+     "dex": 765,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm765.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Jangmo-o",
+     "dex": 782,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm782.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Drampa",
+     "dex": 780,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm780.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Dhelmise",
+     "dex": 781,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm781.icon.png?v2",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Elio's cap",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_elio_cap_temp.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Selene's beanie",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_selene_beanie_temp.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Elio's hat",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_elio_hat_temp.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Selene's hat",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_selene_hat_temp.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown A",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_11.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown L",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_22.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown M",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_23.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown N",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_24.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown O",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_25.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown S",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_29.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    }
+   ],
+   "note": "",
+   "hidden": false,
+   "starred": [
+    "Comfey|hatch",
+    "Type: Null|raid",
+    "Type: Null|event",
+    "Comfey|event",
+    "Poipole|research"
+   ]
+  },
+  "2027-02-27-pokemon-go-tour-alola-global-2027": {
+   "edited": [
+    "pokemon"
+   ],
+   "pokemon": [
+    {
+     "name": "Pikachu wearing Elio's cap",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_elio_cap_temp.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Selene's beanie",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_selene_beanie_temp.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Elio's hat",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_elio_hat_temp.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikachu wearing Selene's hat",
+     "dex": 25,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_tour2027_selene_hat_temp.png",
+     "act": "event",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Rattata",
+     "dex": 19,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_019_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Grimer",
+     "dex": 88,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_088_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Marowak",
+     "dex": 105,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_105_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Rowlet",
+     "dex": 722,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm722.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Litten",
+     "dex": 725,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm725.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Popplio",
+     "dex": 728,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm728.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pikipek",
+     "dex": 731,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm731.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Yungoos",
+     "dex": 734,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm734.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Crabrawler",
+     "dex": 739,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm739.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Stufful",
+     "dex": 759,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm759.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Passimian",
+     "dex": 766,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm766.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Komala",
+     "dex": 775,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm775.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Geodude",
+     "dex": 74,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_074_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Rockruff",
+     "dex": 744,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm744.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Mareanie",
+     "dex": 747,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm747.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Dewpider",
+     "dex": 751,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm751.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Fomantis",
+     "dex": 753,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm753.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Wimpod",
+     "dex": 767,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm767.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Bruxish",
+     "dex": 779,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm779.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Raichu",
+     "dex": 26,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_026_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Sandshrew",
+     "dex": 27,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_027_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Vulpix",
+     "dex": 37,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Meowth",
+     "dex": 52,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_052_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Grubbin",
+     "dex": 736,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm736.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Sandygast",
+     "dex": 769,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm769.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Togedemaru",
+     "dex": 777,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm777.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Mimikyu",
+     "dex": 778,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm778.fDISGUISED.icon.png",
+     "act": "wild",
+     "shiny": false,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Diglett",
+     "dex": 50,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_050_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Exeggutor",
+     "dex": 103,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_103_61.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Cutiefly",
+     "dex": 742,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm742.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Mudbray",
+     "dex": 749,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm749.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Morelull",
+     "dex": 755,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm755.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Bounsweet",
+     "dex": 761,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm761.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Oranguru",
+     "dex": 765,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm765.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Jangmo-o",
+     "dex": 782,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm782.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Tapu Koko",
+     "dex": 785,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm785.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Tapu Lele",
+     "dex": 786,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm786.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Tapu Bulu",
+     "dex": 787,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm787.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Tapu Fini",
+     "dex": 788,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm788.icon.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown A",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_11.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown L",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_22.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown M",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_23.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown N",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_24.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown O",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_25.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown S",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_29.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Unown U",
+     "dex": 201,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_201_31.png",
+     "act": "wild",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Sandshrew",
+     "dex": 27,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_027_61.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Vulpix",
+     "dex": 37,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Diglett",
+     "dex": 50,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_050_61.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Meowth",
+     "dex": 52,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_052_61.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Geodude",
+     "dex": 74,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_074_61.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Alolan Grimer",
+     "dex": 88,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_088_61.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Exeggcute",
+     "dex": 102,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_102_00.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Cubone",
+     "dex": 104,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_104_00.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Pichu",
+     "dex": 172,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_172_00.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    },
+    {
+     "name": "Rockruff",
+     "dex": 744,
+     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm744.icon.png",
+     "act": "hatch",
+     "shiny": true,
+     "bg": false,
+     "region": ""
+    }
+   ],
+   "note": "",
+   "hidden": false,
+   "starred": [
+    "Comfey|hatch",
+    "Type: Null|raid",
+    "Type: Null|event",
+    "Silvally|event",
+    "Comfey|event",
+    "Poipole|event"
+   ]
+  },
   "2026-11-21-eternamax-eternatus-max-battles-2026": {
    "edited": [],
    "note": "",
@@ -82,29 +1195,75 @@
    ]
   },
   "2026-11-28-clefable-super-mega-raid-day-2026": {
-   "edited": [
-    "pokemon"
-   ],
-   "pokemon": [
-    {
-     "name": "Clefable",
-     "dex": 36,
-     "icon": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_036_00.png",
-     "act": "supermega",
-     "shiny": true,
-     "bg": false,
-     "region": "",
-     "debut": "new"
-    }
-   ],
+   "edited": [],
+   "note": "",
+   "hidden": false,
+   "starred": [
+    "Clefable|supermega"
+   ]
+  },
+  "2027-01-16-january-communityday2027": {
+   "edited": [],
    "note": "",
    "hidden": false,
    "tier": "",
    "tz": "",
    "starred": [
-    "Clefable|supermega"
+    "Charcadet|cd"
    ],
    "hosts": []
+  },
+  "2026-12-01-raidhour20261202": {
+   "edited": [
+    "pokemon"
+   ],
+   "pokemon": [
+    {
+     "name": "Regidrago",
+     "dex": 895,
+     "icon": "",
+     "act": "raid",
+     "shiny": true,
+     "bg": false,
+     "region": "",
+     "fromTitle": true
+    }
+   ],
+   "note": "",
+   "hidden": false,
+   "starred": [
+    "Regidrago|raid"
+   ]
+  },
+  "2026-12-05-gigantamax-inteleon-max-battle-day-2026": {
+   "edited": [],
+   "note": "",
+   "hidden": false,
+   "starred": [
+    "Gigantamax Inteleon|gmax"
+   ]
+  },
+  "2026-12-01-raidhour20261216": {
+   "edited": [
+    "pokemon"
+   ],
+   "pokemon": [
+    {
+     "name": "Ho-Oh",
+     "dex": 250,
+     "icon": "",
+     "act": "raid",
+     "shiny": true,
+     "bg": false,
+     "region": "",
+     "fromTitle": true
+    }
+   ],
+   "note": "",
+   "hidden": false,
+   "starred": [
+    "Ho-Oh|raid"
+   ]
   },
   "u-0bfb1bf4-f735-4778-975d-d19d7f154f76": {
    "id": "u-0bfb1bf4-f735-4778-975d-d19d7f154f76",
@@ -185,32 +1344,18 @@
    "starred": [],
    "hosts": []
   },
-  "2026-12-01-raidhour20261202": {
-   "edited": [
-    "pokemon"
-   ],
-   "pokemon": [
-    {
-     "name": "Regidrago",
-     "dex": 895,
-     "icon": "",
-     "act": "raid",
-     "shiny": true,
-     "bg": false,
-     "region": "",
-     "fromTitle": true
-    }
-   ],
+  "2027-01-09-froslass-super-mega-raid-day-2027": {
+   "edited": [],
    "note": "",
    "hidden": false,
    "tier": "",
    "tz": "",
    "starred": [
-    "Regidrago|raid"
+    "Froslass|supermega"
    ],
    "hosts": []
   },
-  "2026-12-05-gigantamax-inteleon-max-battle-day-2026": {
+  "2027-01-17-gigantamax-inteleon-max-battle-day-makeup": {
    "edited": [],
    "note": "",
    "hidden": false,
@@ -218,6 +1363,17 @@
    "tz": "",
    "starred": [
     "Gigantamax Inteleon|gmax"
+   ],
+   "hosts": []
+  },
+  "2027-01-23-gigantamax-toxtricity-max-battle-day-2027": {
+   "edited": [],
+   "note": "",
+   "hidden": false,
+   "tier": "",
+   "tz": "",
+   "starred": [
+    "Gigantamax Toxtricity|gmax"
    ],
    "hosts": []
   }
@@ -370,6 +1526,42 @@
      "dex": 771,
      "icon": "",
      "act": "raid",
+     "shiny": false,
+     "bg": false,
+     "region": "",
+     "mine": true,
+     "star": true,
+     "comment": ""
+    }
+   ]
+  },
+  "2027-01-06": {
+   "rest": false,
+   "note": "",
+   "pokemon": [
+    {
+     "name": "Mega Latios",
+     "dex": 381,
+     "icon": "",
+     "act": "mega",
+     "shiny": false,
+     "bg": false,
+     "region": "",
+     "mine": true,
+     "star": true,
+     "comment": ""
+    }
+   ]
+  },
+  "2027-01-13": {
+   "rest": false,
+   "note": "",
+   "pokemon": [
+    {
+     "name": "Mega Latias",
+     "dex": 380,
+     "icon": "",
+     "act": "mega",
      "shiny": false,
      "bg": false,
      "region": "",

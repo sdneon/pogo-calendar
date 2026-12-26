@@ -368,6 +368,10 @@ main { margin-top: 12px; overflow-x: auto; }
 }
 .tl-venue { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tl-row.going .tl-bar { background: var(--meet); color: var(--surface); font-weight: 700; }
+/* A label too long for its bar sits beside it */
+.tl-venue.out { position: absolute; top: 50%; transform: translateY(-50%); font-size: .7rem; color: var(--ink); pointer-events: none; z-index: 1; }
+.tl-venue.out.left { text-align: right; }
+.tl-row.going .tl-venue.out { font-weight: 700; }
 /* Raid / Max Battle / Spotlight hours: own rows on top, and a faint band on each meetup's track */
 .tl-hour .tl-label b { display: flex; align-items: center; gap: 4px; }
 .tl-hour .tl-label .hourpin, .tl-hour .tl-label .lamppin { position: static; width: 14px; height: 14px; flex: none; }

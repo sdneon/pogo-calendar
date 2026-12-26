@@ -186,9 +186,12 @@ function superMaxInfo(p, ev) {
 // Battle-only forms: the catch after the battle is the base form (Megas already use the base form's stats).
 const CATCH_AS_BASE = new Set(['crowned sword', 'crowned shield', 'dawn wings', 'dusk mane', 'ultra', 'black', 'white',
   'ice rider', 'shadow rider', 'eternamax']);
-// Hundo (15/15/15) catch CP at level 20, and level 25 when weather boosted.
+// Hundo (15/15/15) CP of the catch: raids level 20 (25 weather boosted), Max Battles 20, hatches 20,
+// research rewards (and Community Day research) 15.
+const FIXED_LEVEL = { hatch: [20, 'Hundo hatch CP'], cd: [15, 'Hundo research CP'], research: [15, 'Hundo research CP'] };
 function hundo(p) {
-  if (!RAID_ACTS.has(p.act) || !window.POGO_CPM) return null;
+  const fixed = FIXED_LEVEL[p.act];
+  if ((!RAID_ACTS.has(p.act) && !fixed) || !window.POGO_CPM) return null;
   const e = entryOf(p);
   if (!e || !e.forms.length) return null;
   let form = formOf(p, e);
@@ -197,7 +200,10 @@ function hundo(p) {
   if (asBase) form = e.forms.find((f) => f[0] === '' || f[0] === 'Normal') || e.forms[0];
   const [, a, d, s] = form;
   const cp = (cpm) => Math.max(10, Math.floor((a + 15) * Math.sqrt(d + 15) * Math.sqrt(s + 15) * cpm * cpm / 10));
-  return { form: form[0], caught: asBase ? e.name : '', cp20: cp(window.POGO_CPM[20]), cp25: MAX_ACTS.has(p.act) ? null : cp(window.POGO_CPM[25]) };
+  const caught = asBase ? e.name : '';
+  if (fixed) return { form: form[0], caught, cp: cp(window.POGO_CPM[fixed[0]]), cpBoost: null, label: fixed[1] };
+  return { form: form[0], caught, cp: cp(window.POGO_CPM[20]), cpBoost: MAX_ACTS.has(p.act) ? null : cp(window.POGO_CPM[25]),
+    label: 'Hundo catch CP' };
 }
 // Icons: a chain of Leek Duck CDN candidates, tried in order until one loads:
 //   1. the Pokémon's own icon (from Leek Duck);
@@ -1228,8 +1234,8 @@ function tipContent({ p, ev, day }) {
   if (bonus) rows.push(el('div', { class: 'tip-bonus', text: `Bonus: ${bonus}` }));
   for (const hr of hoursOf(p, ev)) rows.push(el('div', { class: 'tip-hour' }, hourPin(hr), el('span', { text: hourText(hr, ev) })));
   if (h) {
-    rows.push(el('div', { class: 'tip-cp' }, el('span', { text: h.caught ? `Hundo catch CP (caught as ${h.caught})` : 'Hundo catch CP' }),
-      el('b', { text: h.cp25 ? `${h.cp20} / ${h.cp25}` : String(h.cp20) })));
+    rows.push(el('div', { class: 'tip-cp' }, el('span', { text: h.caught ? `${h.label} (caught as ${h.caught})` : h.label }),
+      el('b', { text: h.cpBoost ? `${h.cp} / ${h.cpBoost}` : String(h.cp) })));
   }
   if (p.debut) rows.push(el('div', { class: 'tip-debut', text: p.debut === 'shiny' ? 'Shiny debut: first time it can be shiny' : 'Pokémon GO debut' }));
   if (p.bg) {
@@ -1460,7 +1466,57 @@ const VENUE_PLACES = [
   [/marina\s+bay/i, 'Marina Bay'], [/\b(punggol|sengkang|yishun|hougang|bedok|bishan|tampines|woodlands|clementi|sembawang|orchard|bugis|chinatown|sentosa|queenstown|kallang|novena|bukit\s+timah|geylang|tiong\s+bahru|dhoby\s+ghaut|paya\s+lebar|buona\s+vista|boon\s+lay|pioneer|tuas|seletar|changi|katong|simei|kembangan|eunos|aljunied|potong\s+pasir|braddell|marymount|khatib|admiralty|marsiling|kranji|yew\s+tee|lakeside|dover|holland)\b/i, null],
 ];
 const CHAIN = /^(kfc|mcdonald'?s|starbucks|subway|koufu|kopitiam|food\s*junction|toast\s*box|ya\s*kun|burger\s*king|jollibee)\b/i;
-function shortVenue(v) {
+// Town anchors (mostly MRT / LRT stations) for venues the text doesn't name: the nearest within 1.5 km gives the town.
+const TOWN_ANCHORS = [
+  ['AMK', 1.3700, 103.8496], ['AMK', 1.3817, 103.8449], ['AMK', 1.3713, 103.8370], ['AMK', 1.3850, 103.8360],
+  ['Bedok', 1.3240, 103.9300], ['Bedok', 1.3272, 103.9465], ['Bedok', 1.3210, 103.9130], ['Bedok', 1.3347, 103.9180], ['Bedok', 1.3365, 103.9321],
+  ['Bishan', 1.3510, 103.8485], ['Bishan', 1.3487, 103.8395],
+  ['Batok', 1.3490, 103.7496], ['Batok', 1.3587, 103.7518], ['Batok', 1.3700, 103.7480],
+  ['Bt Merah', 1.2862, 103.8270], ['Bt Merah', 1.2896, 103.8168], ['Bt Merah', 1.2707, 103.8097],
+  ['Bt Panjang', 1.3784, 103.7623], ['Bt Panjang', 1.3826, 103.7624], ['Bt Panjang', 1.3778, 103.7665], ['Bt Panjang', 1.3845, 103.7708],
+  ['Bukit Timah', 1.3412, 103.7759], ['Bukit Timah', 1.3357, 103.7833], ['Bukit Timah', 1.3307, 103.7973], ['Bukit Timah', 1.3225, 103.8155],
+  ['CCK', 1.3853, 103.7443], ['CCK', 1.3973, 103.7475],
+  ['Clementi', 1.3151, 103.7652], ['Clementi', 1.3114, 103.7786],
+  ['Geylang', 1.3164, 103.8829], ['Geylang', 1.3177, 103.8926], ['Geylang', 1.3268, 103.8835],
+  ['Hougang', 1.3712, 103.8925], ['Hougang', 1.3602, 103.8851], ['Hougang', 1.3730, 103.9000],
+  ['Jurong East', 1.3332, 103.7422], ['Jurong East', 1.3423, 103.7326],
+  ['Jurong West', 1.3443, 103.7210], ['Jurong West', 1.3386, 103.7058], ['Jurong West', 1.3375, 103.6974],
+  ['Kallang', 1.3073, 103.8630], ['Kallang', 1.3115, 103.8714], ['Kallang', 1.3138, 103.8628], ['Kallang', 1.3213, 103.8716], ['Kallang', 1.3195, 103.8617],
+  ['Marine Parade', 1.3026, 103.9054], ['Marine Parade', 1.3083, 103.8888],
+  ['Pasir Ris', 1.3730, 103.9493],
+  ['Punggol', 1.4052, 103.9024], ['Punggol', 1.4152, 103.9107], ['Punggol', 1.4052, 103.9085],
+  ['Queenstown', 1.2945, 103.8060], ['Queenstown', 1.3025, 103.7983], ['Queenstown', 1.3072, 103.7900], ['Queenstown', 1.2995, 103.7873],
+  ['Sembawang', 1.4491, 103.8201], ['Sembawang', 1.4431, 103.8297],
+  ['Sengkang', 1.3916, 103.8954], ['Sengkang', 1.3829, 103.8929],
+  ['Serangoon', 1.3498, 103.8737], ['Serangoon', 1.3516, 103.8640],
+  ['Tampines', 1.3532, 103.9452], ['Tampines', 1.3562, 103.9555], ['Tampines', 1.3455, 103.9384], ['Tampines', 1.3432, 103.9533],
+  ['Toa Payoh', 1.3327, 103.8474], ['Toa Payoh', 1.3404, 103.8468], ['Toa Payoh', 1.3374, 103.8396],
+  ['Woodlands', 1.4370, 103.7865], ['Woodlands', 1.4326, 103.7742], ['Woodlands', 1.4406, 103.8009], ['Woodlands', 1.4275, 103.7930], ['Woodlands', 1.4482, 103.7854],
+  ['Yishun', 1.4295, 103.8350], ['Yishun', 1.4174, 103.8329],
+  ['City', 1.2840, 103.8515], ['City', 1.2931, 103.8520], ['City', 1.2795, 103.8528], ['Bugis', 1.3008, 103.8559],
+  ['Chinatown', 1.2844, 103.8443], ['Chinatown', 1.2803, 103.8395], ['Orchard', 1.3043, 103.8320], ['Orchard', 1.3006, 103.8389],
+  ['Novena', 1.3203, 103.8438], ['Novena', 1.3138, 103.8380], ['Marina Bay', 1.2818, 103.8590], ['Stadium', 1.3029, 103.8753],
+  ['Harbourfront', 1.2653, 103.8220], ['Sentosa', 1.2540, 103.8238], ['Changi', 1.3573, 103.9886], ['Changi', 1.3355, 103.9615],
+  ['Tengah', 1.3600, 103.7300],
+];
+function nearestTown(at) {
+  if (!at || !Number.isFinite(at.lat) || !Number.isFinite(at.lng)) return '';
+  let best = '', bestKm = 1.5;
+  for (const [town, lat, lng] of TOWN_ANCHORS) {
+    const km = Math.hypot(lat - at.lat, (lng - at.lng) * Math.cos(at.lat * Math.PI / 180)) * 111.2;
+    if (km < bestKm) { best = town; bestKm = km; }
+  }
+  return best;
+}
+// A meetup's coordinates: Campfire's own, or the numbers in an own meetup's map link (query=lat,lng or @lat,lng).
+function venueAt(h) {
+  if (h.campfire && Number.isFinite(h.campfire.lat)) return { lat: h.campfire.lat, lng: h.campfire.lng };
+  const m = /(-?\d{1,2}\.\d{3,}),\s*(-?\d{1,3}\.\d{3,})/.exec(decodeURIComponent(h.map || ''));
+  return m ? { lat: +m[1], lng: +m[2] } : null;
+}
+// Block numbers repeat all over Singapore, so a label that is only a block / house number or a chain's name says nothing.
+const NO_PLACE = /^((blk|block)\s*)?\d+[a-z]?$|\b(blk|block)\s*\d/i;
+function shortVenue(v, at) {
   const s = String(v || '').replace(/,\s*Singapore$/i, '');
   for (const [re, name] of VENUE_PLACES) {
     const m = s.match(re);
@@ -1468,11 +1524,12 @@ function shortVenue(v) {
   }
   const tidy = (p) => p.replace(/.*\s@\s*/, '').replace(/#\d+-\d+/g, '').replace(/\(.*?\)/g, '')
     .replace(/^(benches\s+)?(beside|outside|near|opposite|in\s+front\s+of|at)\s+/i, '')
+    .replace(/^(void\s+deck|corner)\s+of\s+/i, '')
     .replace(/^(blk|block)\s*\d+\w*\s*/i, '').replace(/^\d+[a-z]?\s+/i, '').replace(/\bhdb\b\s*/i, '')
     .replace(/\s+(stn|station|mrt|lrt|exit)\b.*$/i, '').replace(/\s+(koufu|food\s*court|foodcourt|kopitiam)\b.*$/i, '')
     .replace(/\s+(avenue|ave|street|st|road|rd|drive|dr|crescent|cres|ring|walk|lane|central)\b.*$/i, '').trim();
-  const parts = s.split(',').map(tidy).filter(Boolean);
-  return parts.find((p) => !CHAIN.test(p)) || parts[0] || s;
+  const parts = s.split(',').map(tidy).filter((p) => p && !NO_PLACE.test(p));
+  return parts.find((p) => !CHAIN.test(p)) || nearestTown(at) || parts[0] || '';
 }
 // A day's local Raid / Max Battle hours (as on the cells) and Spotlight Hours, one per event and window, with their Pokémon.
 function dayHours(key) {
@@ -1553,7 +1610,8 @@ function renderTimeline() {
     el('div', { class: 'tl-label' }, el('b', { text: h.host || 'Meetup' }),
       el('span', { class: 'muted', text: [when, h.campfire ? `${h.campfire.going} going` : 'mine', h.going ? '✓ attending' : ''].filter(Boolean).join(' · ') })),
     el('div', { class: 'tl-track', style: `--n:${(b - a) / step}` }, bands(), nowLine(),
-      el('span', { class: 'tl-bar', style: at(span) }, h.venue ? el('span', { class: 'tl-venue', text: shortVenue(h.venue) }) : null)));
+      el('span', { class: 'tl-bar', style: at(span) },
+        h.venue ? el('span', { class: 'tl-venue', text: shortVenue(h.venue, venueAt(h)) }) : null)));
     MEET_TIP.set(r, [{ h, ev }]);
     return r;
   };
@@ -1567,9 +1625,29 @@ function renderTimeline() {
     el('div', { class: 'tl-row tl-axis' }, el('div', { class: 'muted', text: `${rows.length} meetup${rows.length > 1 ? 's' : ''}, ${HOME.label}` }), el('div', { class: 'tl-ticks' }, ticks)),
     ...hours.map(hourRow),
     ...clusters.map((c) => el('div', { class: `tl-cluster${c.length > 1 ? ' multi' : ''}` }, c.sort((x, y) => cfRank(y.h) - cfRank(x.h) || x.span.from - y.span.from).map(row))));
-  // A venue shows in its bar only when a few letters fit.
-  for (const v of $('meetlineBody').querySelectorAll('.tl-venue')) if (v.parentNode.clientWidth < 40) v.remove();
+  fitVenues();
 }
+// A bar's label that doesn't fit inside moves beside the bar, on the side with more room (right when it fits there).
+function fitVenues() {
+  for (const v of $('meetlineBody').querySelectorAll('.tl-bar > .tl-venue')) {
+    if (!v.textContent) { v.remove(); continue; }
+    if (v.scrollWidth <= v.clientWidth + 1) continue;
+    const bar = v.parentNode;
+    const track = bar.parentNode;
+    const tw = track.clientWidth || 1;
+    const left = bar.offsetLeft - 4;
+    const right = tw - bar.offsetLeft - bar.offsetWidth - 4;
+    const side = right >= v.scrollWidth || right >= left ? 'right' : 'left';
+    // From the bar's drawn edges (a short bar is widened by its min-width and border), as % so a resize keeps it beside.
+    const l = bar.offsetLeft / tw * 100, r = (bar.offsetLeft + bar.offsetWidth) / tw * 100;
+    v.classList.add('out', side);
+    v.style.cssText = side === 'right' ? `left:calc(${r}% + 4px);max-width:calc(${100 - r}% - 4px)`
+      : `right:calc(${100 - l}% + 4px);max-width:calc(${l}% - 4px)`;
+    track.append(v);
+  }
+}
+let fitTimer = 0;
+addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { if (!$('meetline').hidden) renderTimeline(); }, 150); });
 // A timeline row's box in the day panel: scrolled into view and flashed.
 function focusMeet({ h, ev }) {
   const card = h.campfire ? $('dayCampfire').querySelector(`[data-cf="${CSS.escape(String(h.campfire.id))}"]`)
@@ -2135,8 +2213,8 @@ const raidWhen = (x) => `${fmtDate(x.s)} ${fmtTime(x.s)} – ${fmtDate(x.e)} ${f
 function raidBossRow(b) {
   const h = hundo(b.p);
   const types = b.types.length ? b.types : typesOf(b.p);
-  const cp20 = h?.cp20 ?? b.cp;
-  const cp25 = h ? h.cp25 : b.cpBoost;
+  const cp20 = h?.cp ?? b.cp;
+  const cp25 = h ? h.cpBoost : b.cpBoost;
   return el('div', { class: 'raid-boss' }, monIcon(b.p, null),
     el('div', { class: 'raid-info' },
       el('div', { class: 'tip-name' }, el('b', { text: b.p.name }), b.p.dex ? el('span', { class: 'muted', text: `#${b.p.dex}` }) : null,
