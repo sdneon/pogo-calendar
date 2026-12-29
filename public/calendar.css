@@ -513,6 +513,8 @@ main { margin-top: 12px; overflow-x: auto; }
 .dex-table td { padding: 3px 6px; border-bottom: 1px solid var(--line); }
 .dex-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .dex-max { display: inline-block; margin-left: 5px; padding: 0 4px; border-radius: 4px; font-size: .68rem; font-weight: 700; color: #fff; vertical-align: 1px; }
+.dex-zh { margin-left: 6px; opacity: .8; }
+.dex-named > .muted.small { margin-left: 4px; }
 .dex-max.d { background: #d23f6b; }
 .dex-max.g { background: #7d1d46; }
 

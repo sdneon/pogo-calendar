@@ -2276,9 +2276,10 @@ function pokedexRows() {
   for (const e of DEX_BY_NO.values()) {
     for (const f of e.forms) {
       if (CATCH_AS_BASE.has(f[0].toLowerCase())) continue; // battle-only forms: caught as the base form
-      const plain = !f[0] || f[0] === 'Normal';
+      // Year-only labels (Slowpoke "2020") are the game's event forms, which hold the normal form's stats.
+      const plain = !f[0] || f[0] === 'Normal' || /^\d{4}$/.test(f[0]);
       const region = FORM_REGION.find(([re]) => re.test(f[0]))?.[1] || DEX_REGIONS.find(([, last]) => e.dex <= last)?.[0] || 'Paldea';
-      dexRows.push({ dex: e.dex, name: plain ? e.name : `${e.name} (${f[0]})`, region, cls: e.cls, max: f[5] || '',
+      dexRows.push({ dex: e.dex, name: plain ? e.name : `${e.name} (${f[0]})`, zh: window.POGO_ZH?.[e.dex] || '', region, cls: e.cls, max: f[5] || '',
         raid: cpRange(f, 20), boost: cpRange(f, 25), research: cpRange(f, 15) });
     }
   }
@@ -2304,6 +2305,7 @@ function dexTable(rows, icons = false) {
     el('tbody', {}, rows.map((r) => el('tr', {},
       el('td', { class: 'num muted', text: String(r.dex) }),
       el('td', { class: icons ? 'dex-named' : null }, icons ? dexIcon(r) : null, el('span', { text: r.name }),
+        r.zh ? el('span', { class: 'dex-zh', lang: 'zh-Hans', text: r.zh }) : null,
         r.max.includes('D') ? el('span', { class: 'dex-max d', text: 'D', 'aria-label': 'Has a Dynamax form' }) : null,
         r.max.includes('G') ? el('span', { class: 'dex-max g', text: 'G', 'aria-label': 'Has a Gigantamax form' }) : null,
         r.cls ? el('span', { class: 'muted small', text: ` ${CLASS_NAME[r.cls]}` }) : null),
@@ -2315,9 +2317,10 @@ function renderPokedex() {
   const rows = pokedexRows();
   const tabs = [...(q ? ['Search results'] : []), ...DEX_REGIONS.map(([r]) => r)];
   if (!tabs.includes(dexTab)) dexTab = 'Kanto';
-  // Comma-separated terms: each a name part or an exact dex number; results in the terms' order, each row once.
-  const hit = (r, t) => (/^\d+$/.test(t) ? String(r.dex) === t : r.name.toLowerCase().includes(t));
-  const found = [...new Set(q.split(',').map((t) => t.trim()).filter(Boolean).flatMap((t) => rows.filter((r) => hit(r, t))))];
+  // Comma-separated terms (also full-width ，): each a name part (English or Chinese) or an exact dex number;
+  // results in the terms' order, each row once.
+  const hit = (r, t) => (/^\d+$/.test(t) ? String(r.dex) === t : r.name.toLowerCase().includes(t) || r.zh.includes(t));
+  const found = [...new Set(q.split(/[,，、]/).map((t) => t.trim()).filter(Boolean).flatMap((t) => rows.filter((r) => hit(r, t))))];
   const count = (t) => (t === 'Search results' ? found.length : rows.filter((r) => r.region === t).length);
   const search = (t) => t === 'Search results';
   $('dexTabs').replaceChildren(...tabs.map((t) => el('button', { type: 'button', role: 'tab',
