@@ -186,7 +186,7 @@ function superMaxInfo(p, ev) {
 // Battle-only forms: the catch after the battle is the base form (Megas already use the base form's stats).
 const CATCH_AS_BASE = new Set(['crowned sword', 'crowned shield', 'dawn wings', 'dusk mane', 'ultra', 'black', 'white',
   'ice rider', 'shadow rider', 'eternamax']);
-// Hundo (15/15/15) CP of the catch: raids level 20 (25 weather boosted), Max Battles 20, hatches 20,
+// Hundo (15/15/15) CP of the catch: raids and Max Battles level 20 (25 weather boosted), hatches 20,
 // research rewards (and Community Day research) 15.
 const FIXED_LEVEL = { hatch: [20, 'Hundo hatch CP'], cd: [15, 'Hundo research CP'], research: [15, 'Hundo research CP'] };
 function hundo(p) {
@@ -202,8 +202,7 @@ function hundo(p) {
   const cp = (cpm) => Math.max(10, Math.floor((a + 15) * Math.sqrt(d + 15) * Math.sqrt(s + 15) * cpm * cpm / 10));
   const caught = asBase ? e.name : '';
   if (fixed) return { form: form[0], caught, cp: cp(window.POGO_CPM[fixed[0]]), cpBoost: null, label: fixed[1] };
-  return { form: form[0], caught, cp: cp(window.POGO_CPM[20]), cpBoost: MAX_ACTS.has(p.act) ? null : cp(window.POGO_CPM[25]),
-    label: 'Hundo catch CP' };
+  return { form: form[0], caught, cp: cp(window.POGO_CPM[20]), cpBoost: cp(window.POGO_CPM[25]), label: 'Hundo catch CP' };
 }
 // Icons: a chain of Leek Duck CDN candidates, tried in order until one loads:
 //   1. the Pokémon's own icon (from Leek Duck);
@@ -2259,6 +2258,91 @@ async function showRaids() {
 $('raidBtn').onclick = showRaids;
 $('raidClose').onclick = () => $('raidDlg').close();
 $('raidDlg').addEventListener('close', () => { $('tip').hidden = true; document.body.append($('tip')); });
+// ---------- pokédex popup ----------
+// Hundo CPs of every pokédex form, one tab per region, plus a Search results tab while the search box has text.
+const DEX_REGIONS = [['Kanto', 151], ['Johto', 251], ['Hoenn', 386], ['Sinnoh', 493], ['Unova', 649], ['Kalos', 721],
+  ['Alola', 809], ['Galar', 898], ['Hisui', 905], ['Paldea', 1025]];
+// Regional forms go under their form's region (Alolan Vulpix under Alola).
+const FORM_REGION = [[/^alola/i, 'Alola'], [/^galar/i, 'Galar'], [/^hisui/i, 'Hisui'], [/^paldea/i, 'Paldea']];
+// CP at a level with all IVs = iv: 15 is the hundo, 10 the lowest these catches can have (their IV floor).
+const hundoAt = ([, a, d, s], level, iv = 15) => { const m = window.POGO_CPM[level];
+  return Math.max(10, Math.floor((a + iv) * Math.sqrt(d + iv) * Math.sqrt(s + iv) * m * m / 10)); };
+const cpRange = (f, level) => [hundoAt(f, level, 10), hundoAt(f, level)];
+let dexRows = null;
+let dexTab = 'Kanto';
+function pokedexRows() {
+  if (dexRows) return dexRows;
+  dexRows = [];
+  for (const e of DEX_BY_NO.values()) {
+    for (const f of e.forms) {
+      if (CATCH_AS_BASE.has(f[0].toLowerCase())) continue; // battle-only forms: caught as the base form
+      const plain = !f[0] || f[0] === 'Normal';
+      const region = FORM_REGION.find(([re]) => re.test(f[0]))?.[1] || DEX_REGIONS.find(([, last]) => e.dex <= last)?.[0] || 'Paldea';
+      dexRows.push({ dex: e.dex, name: plain ? e.name : `${e.name} (${f[0]})`, region, cls: e.cls, max: f[5] || '',
+        raid: cpRange(f, 20), boost: cpRange(f, 25), research: cpRange(f, 15) });
+    }
+  }
+  return dexRows;
+}
+// Region tab art: the game's own Pokédex region buttons (the region's starters, on the right of a 512×158 banner).
+// The game's own file name for Johto is misspelt "jhoto".
+const REGION_ART_NAME = { johto: 'jhoto' };
+const regionArt = (r) => `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/PokedexV2/${REGION_ART_NAME[r.toLowerCase()] || r.toLowerCase()}_starters.png`;
+const DEX_ICON_MAX = 30; // search results with more rows than this get no icons, to keep the page light
+function dexIcon(r) {
+  const p = { name: r.name, dex: r.dex };
+  const img = el('img', { alt: '', loading: 'lazy' });
+  trimmed(iconUrls(p)).then((u) => { if (u) img.src = u; else img.remove(); });
+  return el('span', { class: 'dex-icon' }, img);
+}
+function dexTable(rows, icons = false) {
+  if (!rows.length) return el('p', { class: 'muted', text: 'No Pokémon match.' });
+  return el('table', { class: 'dex-table' },
+    el('thead', {}, el('tr', {}, el('th', { class: 'num', text: '#' }), el('th', { text: 'Pokémon' }),
+      el('th', { class: 'num', text: 'Raid / Max' }), el('th', { class: 'num', text: 'Weather boosted' }),
+      el('th', { class: 'num', text: 'Research' }))),
+    el('tbody', {}, rows.map((r) => el('tr', {},
+      el('td', { class: 'num muted', text: String(r.dex) }),
+      el('td', { class: icons ? 'dex-named' : null }, icons ? dexIcon(r) : null, el('span', { text: r.name }),
+        r.max.includes('D') ? el('span', { class: 'dex-max d', text: 'D', 'aria-label': 'Has a Dynamax form' }) : null,
+        r.max.includes('G') ? el('span', { class: 'dex-max g', text: 'G', 'aria-label': 'Has a Gigantamax form' }) : null,
+        r.cls ? el('span', { class: 'muted small', text: ` ${CLASS_NAME[r.cls]}` }) : null),
+      [r.raid, r.boost, r.research].map(([lo, hi]) => el('td', { class: 'num' },
+        el('span', { class: 'muted', text: `${lo} – ` }), el('b', { text: String(hi) })))))));
+}
+function renderPokedex() {
+  const q = $('dexSearch').value.trim().toLowerCase();
+  const rows = pokedexRows();
+  const tabs = [...(q ? ['Search results'] : []), ...DEX_REGIONS.map(([r]) => r)];
+  if (!tabs.includes(dexTab)) dexTab = 'Kanto';
+  // Comma-separated terms: each a name part or an exact dex number; results in the terms' order, each row once.
+  const hit = (r, t) => (/^\d+$/.test(t) ? String(r.dex) === t : r.name.toLowerCase().includes(t));
+  const found = [...new Set(q.split(',').map((t) => t.trim()).filter(Boolean).flatMap((t) => rows.filter((r) => hit(r, t))))];
+  const count = (t) => (t === 'Search results' ? found.length : rows.filter((r) => r.region === t).length);
+  const search = (t) => t === 'Search results';
+  $('dexTabs').replaceChildren(...tabs.map((t) => el('button', { type: 'button', role: 'tab',
+    class: `dex-tab${search(t) ? '' : ' region'}${t === dexTab ? ' on' : ''}`, style: search(t) ? null : `--art:url("${regionArt(t)}")`,
+    'aria-selected': String(t === dexTab), onclick: () => { dexTab = t; renderPokedex(); } },
+    el('span', { class: 'dex-tabname', text: t }), el('span', { class: 'muted small', text: ` ${count(t)}` }))));
+  const many = found.length > DEX_ICON_MAX;
+  $('dexBody').replaceChildren(...[
+    search(dexTab) && many ? el('p', { class: 'muted small', text: `Icons are shown for up to ${DEX_ICON_MAX} results.` }) : null,
+    dexTable(search(dexTab) ? found : rows.filter((r) => r.region === dexTab), search(dexTab) && !many)].filter(Boolean));
+}
+function showPokedex() {
+  if (!$('pokeDlg').open) $('pokeDlg').showModal();
+  renderPokedex();
+  $('dexSearch').focus();
+}
+$('pokeBtn').onclick = showPokedex;
+// The shiny Shinx on the button and the popup's title, cropped to its edges like the other icons.
+trimmed([$('pokeBtnIcon').src]).then((u) => { if (u) for (const id of ['pokeBtnIcon', 'pokeDlgIcon']) $(id).src = u; });
+$('pokeClose').onclick = () => $('pokeDlg').close();
+$('dexSearch').addEventListener('input', () => {
+  // Typing switches to the results; clearing the box goes back to Kanto.
+  dexTab = $('dexSearch').value.trim() ? 'Search results' : 'Kanto';
+  renderPokedex();
+});
 $('helpBtn').onclick = () => $('help').showModal();
 $('helpClose').onclick = () => $('help').close();
 $('welcomeHelp').onclick = () => $('help').showModal();
@@ -2282,7 +2366,7 @@ $('evTz').onchange = updateZoneHint;
 $('editorForm').addEventListener('submit', saveEditor);
 $('evCancel').onclick = () => $('editor').close();
 $('evRevert').onclick = revertEditor;
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('editor').open && !$('raidDlg').open && selected) $('dayClose').click(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('editor').open && !$('raidDlg').open && !$('pokeDlg').open && selected) $('dayClose').click(); });
 
 const cached = store.get(CACHE_KEY);
 if (cached) { data = cached.data; render(); }

@@ -486,6 +486,36 @@ main { margin-top: 12px; overflow-x: auto; }
 .raid-info { display: flex; flex-direction: column; gap: 3px; font-size: .82rem; min-width: 0; }
 .raid-info .tip-name { flex-wrap: wrap; gap: 0 6px; }
 
+/* Pokédex popup */
+#pokeBtn { display: inline-flex; align-items: center; gap: 5px; }
+.btn-mon { width: 24px; height: 24px; object-fit: contain; margin: -6px 0; }
+.dlg-title { display: flex; align-items: center; gap: 8px; }
+.title-mon { width: 32px; height: 32px; object-fit: contain; margin: -6px 0; }
+.editor.pokedex { width: min(720px, calc(100% - 32px)); }
+.dex-search { width: 100%; box-sizing: border-box; margin: 4px 0 8px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--bg); color: var(--ink); font: inherit; }
+.dex-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.dex-tab { border: 1px solid var(--line); border-bottom: none; border-radius: 6px 6px 0 0; padding: 4px 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: .85rem; cursor: pointer; }
+.dex-tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.dex-tab.on .muted { color: inherit; opacity: .8; }
+/* Region tabs: name on the left, the game's starters banner on the right (like GO's Pokédex region buttons) */
+.dex-tab.region { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  width: 128px; height: 40px; padding: 2px 8px; line-height: 1.15; text-align: left;
+  background: var(--art) right center / auto 100% no-repeat, var(--bg); }
+.dex-tab.region.on { background: var(--art) right center / auto 100% no-repeat, var(--accent); }
+.dex-tab.region > span { position: relative; z-index: 1; text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg); }
+.dex-tab.region.on > span { text-shadow: 0 0 3px var(--accent), 0 0 3px var(--accent); }
+.dex-tabname { font-weight: 700; }
+.dex-named { display: flex; align-items: center; gap: 2px; }
+.dex-icon { flex: none; width: 32px; height: 32px; margin-right: 4px; display: inline-flex; align-items: center; justify-content: center; }
+.dex-icon img { max-width: 100%; max-height: 100%; }
+.dex-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.dex-table th { position: sticky; top: 44px; background: var(--surface); text-align: left; font-size: .78rem; color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.dex-table td { padding: 3px 6px; border-bottom: 1px solid var(--line); }
+.dex-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dex-max { display: inline-block; margin-left: 5px; padding: 0 4px; border-radius: 4px; font-size: .68rem; font-weight: 700; color: #fff; vertical-align: 1px; }
+.dex-max.d { background: #d23f6b; }
+.dex-max.g { background: #7d1d46; }
+
 @media (max-width: 640px) {
   .cell { min-height: 80px; padding: 3px 3px calc(var(--lanes) * var(--lane) + 6px); }
   .mon { --s: 28px; }

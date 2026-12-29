@@ -30,12 +30,13 @@ Open the [calendar page](https://sdneon.github.io/pogo-calendar/). The **?** but
   - its type(s), in type colours;
   - for a Mega, whether it can reach Super Max (Mega Level 4), and the extra Charged Attack that brings. Newly unlocked ones show their unlock day (a Super Mega Raid Day unlocks its Mega from that day);
   - for Spotlight Hours, the special bonus (e.g. 2× Catch Stardust);
-  - the hundo catch CP, as "normal / weather boosted" (Max Battles: one number, as their catches aren't boosted); hatches show their level 20 hatch CP, and Community Day Pokémon the level 15 CP of their research reward;
+  - the hundo catch CP, as "normal / weather boosted" (raids and Max Battles); hatches show their level 20 hatch CP, and Community Day Pokémon the level 15 CP of their research reward;
   - the event and its times;
   - for an orange padlock, when the event is live in that region, in SGT, for remote battles.
 
   Hovering an event bar shows the event's times and its Pokémon, with types. A busy week ends in a dashed "+N more" row: hover it to see the hidden events, click it to show all of that week's bars. Hovering an event's name (an orange or ✈ day's title, a major event's time line, a "Running this month" chip) shows the same box as in the day panel.
 - **Raid Bosses** (header button) lists the raid bosses running now, from [Leek Duck's raid bosses](https://leekduck.com/raid-bosses/), regular and shadow, with the next sets under "Coming up". Each set shows its times in SGT. Tiers run from 5-star (and Megas) down to 1-star. Each boss shows its icon, name, Pokédex number, type(s), ✦ when it can be shiny, and the hundo catch CP as "normal / weather boosted". Hover an icon for the usual Pokémon tooltip.
+- **Pokédex** (header button) lists every Pokémon's catch CPs by region (tabs with each region's starters, Kanto first), from the lowest possible (10/10/10) to the hundo (15/15/15): raid / Max Battle catch (also hatches), weather boosted, and research reward (Field, Timed and Special Research, never boosted). **D** / **G** mark Pokémon with a Dynamax / Gigantamax form. Type a name or number in its search box for a Search results tab covering all regions; separate several with commas (e.g. "lugia, 25, gible"). Up to 30 results show each Pokémon's icon.
 - **Meetups:** a 📍 pin beside a day's date means a trainer is hosting a meetup that day; hover it for the host, venue, time and event. **Click the pin** for the day's meetup timeline (priority trainers on top), shown beside the day panel; click a row to jump to its box. Event, bar and Pokémon tooltips list the event's meetups too. **Right-click the pin** to mark that you're attending (the pin gets a circle); with several meetups that day, it opens the day so you can press **Attending?** on the right one. Whether you attend is never published.
 - **Day colours:**
   - orange: super major event, with its name on top;
