@@ -479,7 +479,8 @@ main { margin-top: 12px; overflow-x: auto; }
 .raid-sethead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .raid-sethead h3 { margin: 0; }
 .raid-next { margin-top: 14px; }
-.raid-tier h4 { margin: 8px 0 4px; font-size: .85rem; color: var(--muted); }
+.raid-tier h4 { margin: 8px 0 4px; font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.raid-egg { height: 24px; width: auto; }
 .raid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 14px; }
 .raid-boss { display: flex; gap: 10px; align-items: flex-start; }
 .raid-boss .mon { --s: 48px; }

@@ -912,6 +912,7 @@ function monIcon(p, ev, size = '', day = '') {
     hour ? hourPin(hour) : p.act === 'spotlight' ? lampPin() : null,
     REGIONS[p.region] ? lockPin(p.region) : null, p.lbg ? globePin(p.lbg) : null, p.debut ? debutBadge(p) : null);
   TIP.set(n, { p, ev });
+  if (p.shiny) shinyOnHover(n, p); // the hidden treat: hover shows the shiny sprite
   return n;
 }
 const visibleEvents = () => data.events.filter((e) => !e.hidden);
@@ -2184,7 +2185,8 @@ function parseRaidSet(html, shadow) {
       return { p: dex ? { ...p, dex } : p, types: [...c.querySelectorAll('.type-label')].map(txt).filter(Boolean),
         cp: top(c.querySelector('.cp-range')), cpBoost: top(c.querySelector('.boosted-cp')) };
     }).filter((b) => b.p.name);
-    return { tier, label: txt(t.querySelector('.tier-label')) || tier, rank: raidTierRank(tier), bosses };
+    return { tier, label: txt(t.querySelector('.tier-label')) || tier, rank: raidTierRank(tier), bosses,
+      egg: t.querySelector('.tier-egg-icon')?.getAttribute('src') || '' };
   }).filter((t) => t.bosses.length).sort((a, b) => b.rank - a.rank);
 }
 // Sets running now, then those still to come; each with its tiers and bosses.
@@ -2223,6 +2225,39 @@ function raidBossRow(b) {
       cp20 ? el('div', { class: 'tip-cp' }, el('span', { text: h?.caught ? `Hundo catch CP (caught as ${h.caught})` : 'Hundo catch CP' }),
         el('b', { text: cp25 ? `${cp20} / ${cp25}` : String(cp20) })) : null));
 }
+// A hidden treat: hovering any Pokémon icon (monIcon()) that can be shiny shows its shiny sprite (pm<dex>[.f<FORM>].s.icon.png, e.g. the
+// shiny Mega for a Mega boss). PokeMiners first, because it's CORS-open and can be cropped like the normal icon.
+function shinyUrls(p) {
+  return [...new Set(cdnIcons(p).flatMap((u) => {
+    const m = /\/(pm[^/]+?)\.icon\.png$/.exec(u);
+    return m ? [`${POGO_ASSETS}${m[1]}.s.icon.png`, ...viaPage(`${SPRITES}${m[1]}.s.icon.png`)] : [];
+  }))];
+}
+function shinyOnHover(n, p) {
+  let plain = '';
+  let shiny = '';
+  n.addEventListener('mouseenter', () => {
+    const img = n.querySelector('img');
+    if (!img) return;
+    trimmed(shinyUrls(p)).then((u) => {
+      if (!u || !n.matches(':hover') || (shiny && img.src === shiny)) return;
+      plain = img.src;
+      img.src = u;
+      shiny = img.src; // read back: the browser makes relative URLs absolute
+    });
+  });
+  n.addEventListener('mouseleave', () => {
+    const img = n.querySelector('img');
+    if (img && plain && img.src === shiny) img.src = plain;
+  });
+}
+// The tier's raid egg from Leek Duck (1-, 3-, 5-star, Mega), before the tier's name.
+function raidEgg(src) {
+  if (!src) return null;
+  const img = el('img', { class: 'raid-egg', alt: '' });
+  trimmed(viaPage(src)).then((u) => { if (u) img.src = u; else img.remove(); });
+  return img;
+}
 function raidSetBox(x) {
   const now = Date.now();
   const status = x.s > now ? `Starts ${fmtDayTime(x.s)}` : `Ends ${fmtDayTime(x.e)}`;
@@ -2231,7 +2266,7 @@ function raidSetBox(x) {
       x.tags.map((t) => el('span', { class: 'tag', text: t }))),
     el('div', { class: 'muted small', text: `${raidWhen(x)} · ${status}` }),
     x.error ? el('p', { class: 'error', text: `Couldn't load this set (${x.error}).` }) : null,
-    (x.tiers || []).map((t) => el('div', { class: 'raid-tier' }, el('h4', { text: t.label }),
+    (x.tiers || []).map((t) => el('div', { class: 'raid-tier' }, el('h4', {}, raidEgg(t.egg), el('span', { text: t.label })),
       el('div', { class: 'raid-grid' }, t.bosses.map(raidBossRow)))));
 }
 async function showRaids() {
